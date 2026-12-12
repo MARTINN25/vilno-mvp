@@ -152,21 +152,21 @@ d.addEventListener('lang',()=>$$('.dev iframe').forEach(f=>{if(f.dataset.ok){f.c
 (()=>{const mb=document.querySelector('.mbar');if(!mb)return;const zones=[...document.querySelectorAll('#how,#feat')];const on=new Set();
 new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));mb.classList.toggle('away',on.size>0)},{rootMargin:'-30% 0px -30% 0px'}).observe&&zones.forEach(z=>new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));mb.classList.toggle('away',on.size>0)},{rootMargin:'-35% 0px -35% 0px'}).observe(z))})();
 
-(()=>{const g=document.querySelector('.fs-g');if(!g)return;
-const its=[...g.querySelectorAll('.fs-it')],im=[...g.querySelectorAll('.fs-ph .dev-cyc img')],dev=g.querySelector('.fs-ph'),pin=g.querySelector('.fs-pin');
-const F=[[.5,.52,1.5],[.5,.3,1.56],[.5,.33,1.5],[.5,.37,1.5],[.5,.6,1.46]];
-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=()=>innerWidth>860;
-let cur=0,e=0,te=0,side=1,run=false;
-const show=n=>{cur=n;its.forEach((x,k)=>x.classList.toggle('on',k===n));im.forEach((x,k)=>x.classList.toggle('on',k===n))};
-const ease=t=>t*t*(3-2*t);
-const draw=()=>{const f=F[cur],k=ease(e),w=dev.offsetWidth,h=dev.offsetHeight;
- dev.style.transformOrigin=`${f[0]*100}% ${f[1]*100}%`;
- dev.style.transform=`translate3d(${(.5-f[0])*w*k}px,${(.5-f[1])*h*k}px,0) scale(${1+(f[2]-1)*k}) rotateX(${(1-k)*5}deg) rotateY(${(1-k)*-11*side}deg)`};
-const loop=()=>{e+=(te-e)*.14;if(Math.abs(te-e)<.002)e=te;draw();if(e!==te)requestAnimationFrame(loop);else run=false};
-const pick=()=>{if(!wide()){dev.style.transform='';return}const r=pin.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
- const mid=innerHeight/2;let best=0,bd=1e9,off=0;
- its.forEach((x,k)=>{const q=x.getBoundingClientRect(),c=q.top+q.height/2-mid;if(Math.abs(c)<bd){bd=Math.abs(c);best=k;off=c}});
- if(best!==cur)show(best);side=off>0?1:-1;
- const half=its[best].offsetHeight/2;te=rm?0:Math.max(0,Math.min(1,1.25-bd/half*1.6));
+(()=>{const z=document.querySelector('[data-fz]');if(!z)return;
+const pin=z.querySelector('.fz-pin'),ph=z.querySelector('.fz-ph'),tx=[...z.querySelectorAll('.fz-t')],cl=[...z.querySelectorAll('.fz-c')],vs=[...z.querySelectorAll('.fz-v')],ds=[...z.querySelectorAll('.fz-dots i')];
+const FY=[.5,.23,.32,.34,.55],n=tx.length,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=-1,k=0,tk=0,run=false,seen=false;
+const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+const show=i=>{if(i===cur)return;cur=i;tx.forEach((e,j)=>e.classList.toggle('on',j===i));ds.forEach((e,j)=>e.classList.toggle('on',j===i));
+ vs.forEach((v,j)=>{v.classList.toggle('on',j===i);if(j===i){try{v.currentTime=0}catch(e){}if(seen){const p=v.play();p&&p.catch(()=>{})}}else v.pause()})};
+const draw=()=>{const m=innerWidth<=860,h=ph.offsetHeight,fy=FY[cur]||.5,zm=m?1:1.2,e=sm(k),sc=.88+(zm-.88)*e;
+ ph.style.transform=`scale(${sc}) rotateX(${(m?4:6)*(1-e)+1.5*e}deg) rotateY(${(m?-14:-22)*(1-e)-5*e}deg)`;
+ const y=(fy-.5)*h*zm;cl.forEach((c,j)=>{c.style.top=`calc(50% + ${(FY[j]-.5)*h*zm}px)`;c.classList.toggle('on',j===cur&&e>.72)})};
+const loop=()=>{k+=(tk-k)*.12;if(Math.abs(tk-k)<.002)k=tk;draw();if(k!==tk)requestAnimationFrame(loop);else run=false};
+const upd=()=>{const r=z.getBoundingClientRect(),vh=innerHeight;seen=r.top<vh&&r.bottom>0;
+ if(!seen){vs.forEach(v=>v.pause());return}
+ const p=Math.max(0,Math.min(.9999,-r.top/(z.offsetHeight-vh))),x=p*n,i=Math.floor(x),t=x-i;
+ show(i);const v=vs[i];if(v.paused){const q=v.play();q&&q.catch(()=>{})}
+ tk=rm?1:sm(Math.min(1,(i===0&&r.top>0?0:t+(i===0?.3:0))/.25))*(i===n-1?1:sm(Math.min(1,(1-t)/.2)));
  if(!run){run=true;requestAnimationFrame(loop)}};
-addEventListener('scroll',pick,{passive:true});addEventListener('resize',pick);pick()})();
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);show(0);draw();upd()})();

@@ -169,3 +169,5 @@ const upd=()=>{const r=z.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',()=>{place();upd()});show(0);upd();setTimeout(place,400)})();
 
 document.querySelectorAll('.faq').forEach(f=>f.addEventListener('toggle',e=>{const d=e.target;if(d.open)f.querySelectorAll('details[open]').forEach(o=>{if(o!==d)o.open=false})},true));
+
+(()=>{const c=document.querySelector('.hz-card');if(!c)return;let t=false;const f=()=>{t=false;c.style.setProperty('--hp',Math.min(1,Math.max(0,scrollY/(innerHeight*.75))).toFixed(3))};addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(f)}},{passive:true});f()})();

@@ -1250,7 +1250,7 @@ input[type=range]{accent-color:var(--o)}
 .hz-t .ctas{margin-top:28px;display:flex;justify-content:flex-start}
 .hz-stage{align-self:center;justify-self:center;perspective:1900px;padding:90px 0 40px}
 .hz-ph{--w:min(300px,calc((100svh - 260px) / 2.17));position:relative;width:var(--w);transform-style:preserve-3d;will-change:transform;transform:rotateX(calc(26deg - var(--hp,0)*20deg)) rotateY(calc(-22deg + var(--hp,0)*16deg)) rotateZ(calc(15deg - var(--hp,0)*13deg)) scale(calc(.96 + var(--hp,0)*.06))}
-.hz-ph .dev,.pc-tilt .dev{--w:inherit;width:100%}
+.hz-ph .dev,.bk-tilt .dev{--w:inherit;width:100%}
 .hz-ph::after{content:"";position:absolute;left:6%;right:-10%;bottom:-9%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(14px);transform:translateZ(-60px)}
 .js .hz-ph{opacity:0;transition:opacity 1s var(--ease) .3s}
 .js .hz.in .hz-ph{opacity:1}
@@ -1268,15 +1268,15 @@ input[type=range]{accent-color:var(--o)}
 #how{background:#fff}
 .fz-bg{background:var(--paper)}
 
-.pc{padding:8px}
-.pc-card{--s:0;position:relative;isolation:isolate;overflow:hidden;border-radius:28px;min-height:min(760px,92svh);background:var(--night);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
-.pc-img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:0 50%;transform:scale(calc(1.14 - var(--s)*.12))}
-.pc-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,22,16,.1) 30%,rgba(10,22,16,.82) 100%),linear-gradient(270deg,rgba(10,22,16,.55),rgba(10,22,16,0) 55%)}
-.pc-t{align-self:end;padding:0 0 clamp(40px,5vw,72px) clamp(24px,4.6vw,80px)}
-.pc-t h2{font-size:clamp(34px,4.2vw,64px);line-height:1.02;letter-spacing:-.04em}
-.pc-t p{margin-top:16px;max-width:470px;font-size:clamp(16px,1.3vw,19px);color:rgba(255,255,255,.84)}
-.pc-ph{justify-self:center;perspective:1900px}
-.pc-tilt{--w:min(280px,calc((92svh - 260px) / 2.17));position:relative;width:var(--w);transform-style:preserve-3d;transform:rotateX(calc(18deg - var(--s)*12deg)) rotateY(calc(20deg - var(--s)*12deg)) rotateZ(calc(-10deg + var(--s)*8deg))}
+.bk{padding:8px}
+.bk-card{--s:0;position:relative;isolation:isolate;overflow:hidden;border-radius:28px;min-height:min(760px,92svh);background:var(--night);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
+.bk-img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:0 50%;transform:scale(calc(1.14 - var(--s)*.12))}
+.bk-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,22,16,.1) 30%,rgba(10,22,16,.82) 100%),linear-gradient(270deg,rgba(10,22,16,.55),rgba(10,22,16,0) 55%)}
+.bk-t{align-self:end;padding:0 0 clamp(40px,5vw,72px) clamp(24px,4.6vw,80px)}
+.bk-t h2{font-size:clamp(34px,4.2vw,64px);line-height:1.02;letter-spacing:-.04em}
+.bk-t p{margin-top:16px;max-width:470px;font-size:clamp(16px,1.3vw,19px);color:rgba(255,255,255,.84)}
+.bk-ph{justify-self:center;perspective:1900px}
+.bk-tilt{--w:min(280px,calc((92svh - 260px) / 2.17));position:relative;width:var(--w);transform-style:preserve-3d;transform:rotateX(calc(18deg - var(--s)*12deg)) rotateY(calc(20deg - var(--s)*12deg)) rotateZ(calc(-10deg + var(--s)*8deg))}
 
 @media (max-width:860px){
  .hz-card{grid-template-columns:1fr;align-items:start;min-height:0}
@@ -1287,13 +1287,13 @@ input[type=range]{accent-color:var(--o)}
  .hz-ph{--w:min(60vw,250px);transform:rotateX(calc(20deg - var(--hp,0)*14deg)) rotateY(calc(-14deg + var(--hp,0)*10deg)) rotateZ(calc(8deg - var(--hp,0)*7deg))}
  .mf-card{padding:64px 22px}
  .mf-in p{font-size:clamp(24px,6.6vw,30px)}
- .pc-card{grid-template-columns:1fr;min-height:0;align-items:start}
- .pc-t{padding:48px 22px 0;align-self:start}
- .pc-ph{padding:30px 0 0;margin-bottom:-90px}
- .pc-tilt{--w:min(58vw,240px)}
- .pc-card::before{background:linear-gradient(180deg,rgba(10,22,16,.86) 0%,rgba(10,22,16,.55) 55%,rgba(10,22,16,.3) 100%)}
+ .bk-card{grid-template-columns:1fr;min-height:0;align-items:start}
+ .bk-t{padding:48px 22px 0;align-self:start}
+ .bk-ph{padding:30px 0 0;margin-bottom:-90px}
+ .bk-tilt{--w:min(58vw,240px)}
+ .bk-card::before{background:linear-gradient(180deg,rgba(10,22,16,.86) 0%,rgba(10,22,16,.55) 55%,rgba(10,22,16,.3) 100%)}
 }
-@media (prefers-reduced-motion:reduce){.hz-ph,.pc-tilt{transform:rotateX(8deg) rotateY(-10deg) rotateZ(4deg)}}
+@media (prefers-reduced-motion:reduce){.hz-ph,.bk-tilt{transform:rotateX(8deg) rotateY(-10deg) rotateZ(4deg)}}
 
 /* ===== v19: light hero with a straight phone over a dark card; no tilted phones ===== */
 .ha{background:#fff;padding:0 0 8px;position:relative}
@@ -1321,10 +1321,10 @@ input[type=range]{accent-color:var(--o)}
 .ha-n span{font-size:clamp(24px,2.5vw,40px);line-height:1.06;font-weight:750;letter-spacing:-.035em;padding-top:.08em}
 
 /* booking card: straight phone rising from the bottom edge */
-.pc-card{align-items:stretch}
-.pc-ph{perspective:none;align-self:end;justify-self:center;margin-bottom:-18%}
-.pc-tilt{transform:translateY(calc(60px - var(--s)*60px));--w:min(300px,26vw)}
-.pc-card::before{background:linear-gradient(180deg,rgba(10,22,16,.05) 25%,rgba(10,22,16,.86) 100%),linear-gradient(270deg,rgba(10,22,16,.5),rgba(10,22,16,0) 55%)}
+.bk-card{align-items:stretch}
+.bk-ph{perspective:none;align-self:end;justify-self:center;margin-bottom:-18%}
+.bk-tilt{transform:translateY(calc(60px - var(--s)*60px));--w:min(300px,26vw)}
+.bk-card::before{background:linear-gradient(180deg,rgba(10,22,16,.05) 25%,rgba(10,22,16,.86) 100%),linear-gradient(270deg,rgba(10,22,16,.5),rgba(10,22,16,0) 55%)}
 
 /* features: one rounded card, heading inside */
 #features{scroll-margin-top:0}
@@ -1345,7 +1345,7 @@ input[type=range]{accent-color:var(--o)}
  .ha-dark{padding:170px 0 48px}
  .ha-n{grid-template-columns:1fr;gap:22px}
  .ha-n b{font-size:56px}.ha-n span{font-size:26px}
- .pc-ph{margin-bottom:-90px;padding-top:30px}.pc-tilt{--w:min(58vw,240px)}
+ .bk-ph{margin-bottom:-90px;padding-top:30px}.bk-tilt{--w:min(58vw,240px)}
  .fz-pin{padding:78px 16px 86px}
  .fz-h{top:70px;font-size:17px}
  .fz-mid{padding-top:34px}

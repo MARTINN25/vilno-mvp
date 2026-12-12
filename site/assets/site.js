@@ -153,20 +153,17 @@ d.addEventListener('lang',()=>$$('.dev iframe').forEach(f=>{if(f.dataset.ok){f.c
 new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));mb.classList.toggle('away',on.size>0)},{rootMargin:'-30% 0px -30% 0px'}).observe&&zones.forEach(z=>new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));mb.classList.toggle('away',on.size>0)},{rootMargin:'-35% 0px -35% 0px'}).observe(z))})();
 
 (()=>{const z=document.querySelector('[data-fz]');if(!z)return;
-const pin=z.querySelector('.fz-pin'),ph=z.querySelector('.fz-ph'),tx=[...z.querySelectorAll('.fz-t')],cl=[...z.querySelectorAll('.fz-c')],vs=[...z.querySelectorAll('.fz-v')],ds=[...z.querySelectorAll('.fz-dots i')];
-const FY=[.5,.23,.32,.34,.55],n=tx.length,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let cur=-1,k=0,tk=0,run=false,seen=false;
-const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
-const show=i=>{if(i===cur)return;cur=i;tx.forEach((e,j)=>e.classList.toggle('on',j===i));ds.forEach((e,j)=>e.classList.toggle('on',j===i));
- vs.forEach((v,j)=>{v.classList.toggle('on',j===i);if(j===i){try{v.currentTime=0}catch(e){}if(seen){const p=v.play();p&&p.catch(()=>{})}}else v.pause()})};
-const draw=()=>{const m=innerWidth<=860,h=ph.offsetHeight,fy=FY[cur]||.5,zm=m?1:1.2,e=sm(k),sc=.88+(zm-.88)*e;
- ph.style.transform=`scale(${sc}) rotateX(${(m?4:6)*(1-e)+1.5*e}deg) rotateY(${(m?-14:-22)*(1-e)-5*e}deg)`;
- const y=(fy-.5)*h*zm;cl.forEach((c,j)=>{c.style.top=`calc(50% + ${(FY[j]-.5)*h*zm}px)`;c.classList.toggle('on',j===cur&&e>.72)})};
-const loop=()=>{k+=(tk-k)*.12;if(Math.abs(tk-k)<.002)k=tk;draw();if(k!==tk)requestAnimationFrame(loop);else run=false};
-const upd=()=>{const r=z.getBoundingClientRect(),vh=innerHeight;seen=r.top<vh&&r.bottom>0;
- if(!seen){vs.forEach(v=>v.pause());return}
- const p=Math.max(0,Math.min(.9999,-r.top/(z.offsetHeight-vh))),x=p*n,i=Math.floor(x),t=x-i;
- show(i);const v=vs[i];if(v.paused){const q=v.play();q&&q.catch(()=>{})}
- tk=rm?1:sm(Math.min(1,(i===0&&r.top>0?0:t+(i===0?.3:0))/.25))*(i===n-1?1:sm(Math.min(1,(1-t)/.2)));
- if(!run){run=true;requestAnimationFrame(loop)}};
-addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);show(0);draw();upd()})();
+const pin=z.querySelector('.fz-pin'),scr=z.querySelector('.fz-dev .dev-scr'),ring=z.querySelector('.fz-ring'),ln=z.querySelector('.fz-ln'),call=z.querySelector('.fz-call'),
+ tx=[...z.querySelectorAll('.fz-t')],im=[...z.querySelectorAll('.fz-dev .dev-cyc img')],cs=[...z.querySelectorAll('.fz-c')],ds=[...z.querySelectorAll('.fz-dots i')];
+const R=cs.map(c=>c.dataset.r.split(',').map(Number)),n=cs.length;let cur=-1;
+const place=()=>{if(cur<0)return;const r=R[cur],c=cs[cur];
+ ring.style.left=r[0]*100+'%';ring.style.top=r[1]*100+'%';ring.style.width=(r[2]-r[0])*100+'%';ring.style.height=(r[3]-r[1])*100+'%';
+ if(innerWidth<=860){ln.style.opacity=0;cs.forEach(x=>x.style.top='');return}
+ const p=pin.getBoundingClientRect(),s=scr.getBoundingClientRect(),k=call.getBoundingClientRect(),y=s.top-p.top+(r[1]+r[3])/2*s.height,x0=s.left-p.left+r[2]*s.width+8;
+ cs.forEach((x,j)=>{const q=R[j];x.style.top=(s.top-k.top+(q[1]+q[3])/2*s.height)+'px'});
+ ln.style.opacity=1;ln.style.top=y+'px';ln.style.left=x0+'px';ln.style.width=Math.max(0,k.left-p.left-x0-14)+'px'};
+const show=i=>{if(i===cur)return;cur=i;const f=+cs[i].dataset.f;
+ cs.forEach((x,j)=>x.classList.toggle('on',j===i));tx.forEach((x,j)=>x.classList.toggle('on',j===f));im.forEach((x,j)=>x.classList.toggle('on',j===f));ds.forEach((x,j)=>x.classList.toggle('on',j===f));place()};
+const upd=()=>{const r=z.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;
+ show(Math.floor(Math.max(0,Math.min(.9999,-r.top/(z.offsetHeight-vh)))*n))};
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',()=>{place();upd()});show(0);upd();setTimeout(place,400)})();

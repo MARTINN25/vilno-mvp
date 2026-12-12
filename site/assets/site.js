@@ -62,11 +62,11 @@ const inc=$('[data-inc]');if(inc&&!RM){let v=18560;setInterval(()=>{if(d.hidden)
 /* pricing */
 const pt=$$('[data-yr]');
 const pr=()=>{const y=$('[data-yr="1"][aria-pressed=true]')!=null,a=$('#pAmt'),n=$('#pNote'),u=$('#pUnit');if(!a)return;
-  a.textContent=fmt(y?333:399);u.textContent=en()?'₴ / mo':'₴ / міс';
-  n.textContent=y?(en()?'3 990 ₴ once a year · 2 months free':'3 990 ₴ раз на рік · 2 місяці в подарунок'):(en()?'Billed monthly · cancel anytime':'Щомісяця · скасувати можна будь-коли')};
+  a.textContent=fmt(y?416:499);u.textContent=en()?'₴ / mo':'₴ / міс';
+  n.textContent=y?(en()?'4 990 ₴ once a year · 2 months free':'4 990 ₴ раз на рік · 2 місяці в подарунок'):(en()?'Billed monthly · cancel anytime':'Щомісяця · скасувати можна будь-коли')};
 pt.forEach(b=>b.addEventListener('click',()=>{pt.forEach(x=>x.setAttribute('aria-pressed',x===b));pr()}));pr();d.addEventListener('lang',pr);
 const cN=$('#cN'),cP=$('#cP');
-const calc=()=>{if(!cN)return;const n=+cN.value,p=+cP.value,bk=n*p*.15,save=bk-399;
+const calc=()=>{if(!cN)return;const n=+cN.value,p=+cP.value,bk=n*p*.15,save=bk-499;
   [cN,cP].forEach(i=>i.style.setProperty('--p',((i.value-i.min)/(i.max-i.min)*100)+'%'));
   $('#cNv').textContent=n;$('#cPv').textContent=fmt(p)+' ₴';$('#cBk').textContent=fmt(bk)+' ₴';$('#cSave').textContent=(save>0?'+':'')+fmt(save)+' ₴'};
 cN&&[cN,cP].forEach(i=>i.addEventListener('input',calc));calc();

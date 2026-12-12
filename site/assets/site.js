@@ -149,7 +149,7 @@ const tv=$('.tabs-v');if(tv){const bs=$$('[data-tab]',tv),ts=$$('.tv-t',tv),im=$
 
 d.addEventListener('lang',()=>$$('.dev iframe').forEach(f=>{if(f.dataset.ok){f.contentWindow.location.reload();f.addEventListener('load',()=>hideCoach(f),{once:true})}}));
 })();
-(()=>{const mb=document.querySelector('.mbar');if(!mb)return;const zones=[...document.querySelectorAll('#how,#feat')];const on=new Set();
+(()=>{const mb=document.querySelector('.mbar');if(!mb)return;const zones=[...document.querySelectorAll('#how,#features')];const on=new Set();
 new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));mb.classList.toggle('away',on.size>0)},{rootMargin:'-30% 0px -30% 0px'}).observe&&zones.forEach(z=>new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));mb.classList.toggle('away',on.size>0)},{rootMargin:'-35% 0px -35% 0px'}).observe(z))})();
 
 (()=>{const z=document.querySelector('[data-fz]');if(!z)return;

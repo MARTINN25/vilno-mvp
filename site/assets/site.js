@@ -167,3 +167,5 @@ const show=i=>{if(i===cur)return;cur=i;const f=+cs[i].dataset.f;
 const upd=()=>{const r=z.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;
  show(Math.floor(Math.max(0,Math.min(.9999,-r.top/(z.offsetHeight-vh)))*n))};
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',()=>{place();upd()});show(0);upd();setTimeout(place,400)})();
+
+document.querySelectorAll('.faq').forEach(f=>f.addEventListener('toggle',e=>{const d=e.target;if(d.open)f.querySelectorAll('details[open]').forEach(o=>{if(o!==d)o.open=false})},true));

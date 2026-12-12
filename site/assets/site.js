@@ -152,10 +152,21 @@ d.addEventListener('lang',()=>$$('.dev iframe').forEach(f=>{if(f.dataset.ok){f.c
 (()=>{const mb=document.querySelector('.mbar');if(!mb)return;const zones=[...document.querySelectorAll('#how,#feat')];const on=new Set();
 new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));mb.classList.toggle('away',on.size>0)},{rootMargin:'-30% 0px -30% 0px'}).observe&&zones.forEach(z=>new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));mb.classList.toggle('away',on.size>0)},{rootMargin:'-35% 0px -35% 0px'}).observe(z))})();
 
-(()=>{const g=document.querySelector('.fs-g');if(!g)return;const its=[...g.querySelectorAll('.fs-it')],im=[...g.querySelectorAll('.fs-ph .dev-cyc img')],dev=g.querySelector('.fs-ph'),pin=g.querySelector('.fs-pin');
-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=()=>innerWidth>860;let cur=0,tk=false;
-const set=n=>{if(n===cur)return;const dir=n>cur?1:-1;cur=n;its.forEach((e,j)=>e.classList.toggle('on',j===n));im.forEach((e,j)=>e.classList.toggle('on',j===n));
- if(!rm&&dev.animate)dev.animate([{transform:'rotateY(0) scale(1)'},{transform:`rotateY(${-15*dir}deg) scale(.965)`,offset:.35},{transform:'rotateY(0) scale(1)'}],{duration:760,easing:'cubic-bezier(.32,.72,0,1)'})};
-const pick=()=>{tk=false;if(!wide())return;const r=pin.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const mid=innerHeight/2;let best=0,bd=1e9;
- its.forEach((e,j)=>{const q=e.getBoundingClientRect(),dd=Math.abs(q.top+q.height/2-mid);if(dd<bd){bd=dd;best=j}});set(best)};
-addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(pick)}},{passive:true});addEventListener('resize',pick);pick()})();
+(()=>{const g=document.querySelector('.fs-g');if(!g)return;
+const its=[...g.querySelectorAll('.fs-it')],im=[...g.querySelectorAll('.fs-ph .dev-cyc img')],dev=g.querySelector('.fs-ph'),pin=g.querySelector('.fs-pin');
+const F=[[.5,.52,1.5],[.5,.3,1.56],[.5,.33,1.5],[.5,.37,1.5],[.5,.6,1.46]];
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=()=>innerWidth>860;
+let cur=0,e=0,te=0,side=1,run=false;
+const show=n=>{cur=n;its.forEach((x,k)=>x.classList.toggle('on',k===n));im.forEach((x,k)=>x.classList.toggle('on',k===n))};
+const ease=t=>t*t*(3-2*t);
+const draw=()=>{const f=F[cur],k=ease(e),w=dev.offsetWidth,h=dev.offsetHeight;
+ dev.style.transformOrigin=`${f[0]*100}% ${f[1]*100}%`;
+ dev.style.transform=`translate3d(${(.5-f[0])*w*k}px,${(.5-f[1])*h*k}px,0) scale(${1+(f[2]-1)*k}) rotateX(${(1-k)*5}deg) rotateY(${(1-k)*-11*side}deg)`};
+const loop=()=>{e+=(te-e)*.14;if(Math.abs(te-e)<.002)e=te;draw();if(e!==te)requestAnimationFrame(loop);else run=false};
+const pick=()=>{if(!wide()){dev.style.transform='';return}const r=pin.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ const mid=innerHeight/2;let best=0,bd=1e9,off=0;
+ its.forEach((x,k)=>{const q=x.getBoundingClientRect(),c=q.top+q.height/2-mid;if(Math.abs(c)<bd){bd=Math.abs(c);best=k;off=c}});
+ if(best!==cur)show(best);side=off>0?1:-1;
+ const half=its[best].offsetHeight/2;te=rm?0:Math.max(0,Math.min(1,1.25-bd/half*1.6));
+ if(!run){run=true;requestAnimationFrame(loop)}};
+addEventListener('scroll',pick,{passive:true});addEventListener('resize',pick);pick()})();

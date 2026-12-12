@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .cover{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#fff;padding:24px;transition:opacity .5s ease,visibility .5s}
 .cover.off{opacity:0;visibility:hidden}
 .cv{width:min(1120px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
-.cv img{width:100%;aspect-ratio:4/4.2;object-fit:cover;border-radius:28px}
+.cv video{width:min(340px,100%);aspect-ratio:9/16;border-radius:28px;background:#0E1C16;justify-self:center;display:block}
 .cv h1{font-size:clamp(38px,5vw,76px);line-height:1;letter-spacing:-.045em;font-weight:800}
 .cv p{margin-top:20px;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:#3C4842;max-width:480px}
 .cv ol{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
@@ -84,7 +84,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
  .ph iframe{border-radius:28px}
  .veil{inset:6px;border-radius:28px}
  .cv{grid-template-columns:1fr;gap:20px}
- .cv img{aspect-ratio:16/10;order:-1;border-radius:20px}
+ .cv video{width:min(250px,70%);border-radius:20px}
  .cover{padding:16px;align-items:start;overflow:auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -105,16 +105,16 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 </div>
 <div class="cover" id="cover"><div class="cv">
  <div><h1>Вільно за&nbsp;2&nbsp;хвилини</h1>
-  <p>Це справжній застосунок із прикладом даних. Натискайте підсвічене — нічого не зламається.</p>
+  <p>Спершу подивіться відео — півтори хвилини. Потім спробуйте самі на справжньому застосунку з прикладом даних.</p>
   <ol><li><b>1</b>Клієнт питає дати — що вільно й скільки коштує</li><li><b>2</b>Як надіслати пропозицію й рахунок</li><li><b>3</b>Календар, записи, події та налаштування</li></ol>
-  <button class="btn next" id="start">Почати урок</button></div>
- <img src="img/g-host.webp" alt="">
+  <button class="btn next" id="start">Спробувати по кроках</button></div>
+ <video src="vid/guide.mp4" poster="vid/guide.jpg" controls playsinline preload="none"></video>
 </div></div>
 <script>
 (()=>{
 const CH=['Клієнт питає дати','Пропозиція й запис','Календар','Записи','Події','Налаштування'];
 const $=(s,r=document)=>r.querySelector(s);
-const fr=$('#fr');let W,D,cur=0,busy=false,ring;
+const fr=$('#fr');let W,D,cur=0,busy=false,ring,auto=false;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const toEl=sel=>{const s=D.getElementById('sc'),e=D.querySelector(sel);if(!s||!e)return;const r=e.getBoundingClientRect();s.scrollTo({top:Math.max(0,s.scrollTop+r.top-230),behavior:'smooth'})};
 const S=[
@@ -125,7 +125,7 @@ const S=[
  {c:0,t:'Можна обрати кілька',p:'Торкніться ще «Для двох». Так само можна обрати три чи всі — суму внизу застосунок рахує сам.',sel:'[data-pk="2"]',tap:1},
  {c:1,t:'Надішліть пропозицію клієнту',p:'Унизу зʼявились дві кнопки. «Надіслати» відкриває готове повідомлення з фото й цінами обраних будиночків.',sel:'#cSend',tap:1},
  {c:1,t:'Виберіть, куди надіслати',p:'Viber, Telegram, WhatsApp, Instagram чи SMS — або «Скопіювати». Унизу можна подивитись, що побачить клієнт за посиланням.',sel:'#sheet',enter:async()=>{await wait(450)}},
- {c:1,t:'Клієнт погодився — створіть запис',p:'Кнопка «Далі» відкриває новий запис на ці дати й ці будиночки.',sel:'#cGo',tap:1,enter:async()=>{const x=D.querySelector('[data-closesheet]');if(x&&D.getElementById('bd')&&D.getElementById('bd').classList.contains('open'))x.click();await wait(500)}},
+ {c:1,t:'Клієнт погодився — створіть запис',p:'Кнопка «Далі» відкриває новий запис на ці дати й ці будиночки.',sel:'#cGo',tap:1,enter:async()=>{const x=els('[data-closesheet]')[0];if(x){auto=true;x.click();auto=false;await wait(650)}}},
  {c:1,t:'Запис за три кроки',p:'1 — що і коли, 2 — імʼя й телефон клієнта, 3 — оплата. Наприкінці клієнт отримує рахунок з таймером: не оплатив вчасно — дати знову вільні.',sel:'[data-nst="1"],[data-nst="2"],[data-nst="3"]',enter:async()=>{await wait(500)}},
  {c:2,t:'Вкладка «Календар»',p:'Унизу пʼять вкладок. Торкніться «Календар».',sel:'#tabs [data-go="cal"]',tap:1,enter:async()=>{W.go('free');await wait(600)}},
  {c:2,t:'Усі будиночки одним поглядом',p:'Рядок — будиночок, стовпчик — день. Зелений — оплачено, жовтий — чекає оплати, синій — заброньовано. Торкніться імені, щоб відкрити запис, або порожньої клітинки, щоб додати новий.',sel:'.bb',enter:async()=>{await wait(500)}},
@@ -147,7 +147,7 @@ function els(sel){return sel?[...D.querySelectorAll(sel)].filter(e=>{const r=e.g
 function inject(){
  const st=D.createElement('style');st.textContent='.__ring{position:fixed;z-index:2147483000;pointer-events:none;border:3px solid #E8563F;border-radius:18px;box-shadow:0 0 0 9999px rgba(14,28,22,.42);transition:left .35s cubic-bezier(.23,1,.32,1),top .35s cubic-bezier(.23,1,.32,1),width .35s cubic-bezier(.23,1,.32,1),height .35s cubic-bezier(.23,1,.32,1),opacity .25s ease;opacity:0}.__ring::after{content:"";position:absolute;inset:-9px;border-radius:24px;border:3px solid rgba(232,86,63,.55);animation:__p 1.5s ease-out infinite}@keyframes __p{from{opacity:1;transform:scale(.96)}to{opacity:0;transform:scale(1.08)}}';
  D.head.appendChild(st);ring=D.createElement('div');ring.className='__ring';D.body.appendChild(ring);
- const guard=e=>{const s=S[cur];if(s.end)return;const ok=s.tap&&els(s.sel).some(x=>x.contains(e.target));
+ const guard=e=>{const s=S[cur];if(s.end||auto)return;const ok=s.tap&&els(s.sel).some(x=>x.contains(e.target));
   if(!ok){e.stopImmediatePropagation();e.preventDefault();return}
   if(e.type==='click'&&!busy){busy=true;setTimeout(()=>{busy=false;show(cur+1)},520)}};
  ['click','pointerdown','mousedown','touchend'].forEach(t=>D.addEventListener(t,guard,true));

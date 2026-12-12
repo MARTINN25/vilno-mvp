@@ -1354,3 +1354,4 @@ input[type=range]{accent-color:var(--o)}
 .fz-dev{--w:min(300px,calc((100svh - 290px) / 2.17))}
 .fz-mid{padding-top:36px}
 @media (max-width:860px){.ha-g{margin-bottom:-90px}.ha-dark{padding-top:130px}.fz-dev{--w:min(50vw,calc((100svh - 420px) / 2.17))}}
+@media (max-width:860px){.ha-dark{padding-top:calc(56vw * 2.17 - 56vw * 1.0 + 60px)}}

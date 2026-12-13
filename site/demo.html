@@ -398,13 +398,25 @@ body{background:#1d2a20}
 .sheet{position:relative;background:#fff;margin:0 10px;border-radius:var(--rad)}
 .prob.sheet::before{display:none}
 .duosec{padding-left:var(--in);padding-right:var(--in)}
-.gap{height:72svh;display:flex;align-items:flex-end;padding:0 var(--in) 28px;pointer-events:none}
+.gap{height:36svh;min-height:220px;display:flex;align-items:flex-end;padding:0 var(--in) 28px;pointer-events:none}
 .cap{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:15px;font-weight:500;box-shadow:0 10px 30px -12px rgba(0,0,0,.4);opacity:0;transform:translateY(12px);transition:opacity 600ms var(--ease),transform 700ms var(--ease)}
 .gap.in .cap{opacity:1;transform:none}
 .cdot{width:8px;height:8px;border-radius:50%;background:var(--o);box-shadow:0 0 0 4px rgba(232,86,63,.2)}
 .foot{margin-bottom:10px!important;padding-bottom:10px}
+.sheet,.card{width:auto;max-width:1200px;margin-left:auto!important;margin-right:auto!important}
+@media (max-width:1240px){.sheet,.card{margin-left:10px!important;margin-right:10px!important}}
+.duo{margin:0}
+.pin{height:200svh}.apin{height:170svh}.st{min-height:58svh}
+.sheet,.card{box-shadow:0 -30px 60px -40px rgba(0,0,0,.35)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+ .sheet,.card{animation:dsin linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+ .gap .cap{animation:capp linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+}}
+@keyframes dsin{from{translate:0 120px;scale:.94;opacity:.6}to{translate:0 0;scale:1;opacity:1}}
+@keyframes capp{from{translate:0 60px}to{translate:0 -60px}}
+@media (max-width:980px){.pin{height:auto}.apin{height:auto}.st{min-height:0}}
 .loadbar{position:fixed;left:0;top:0;height:3px;background:var(--o);z-index:50;transform-origin:left;transform:scaleX(0);transition:transform 300ms ease,opacity 400ms ease}
-@media (max-width:980px){.gap{height:58svh;padding:0 16px 20px}.cap{font-size:14px}.hph{margin-bottom:calc(56vw * -.4)}}
+@media (max-width:980px){.gap{height:26svh;min-height:150px;padding:0 16px 20px}.cap{font-size:14px}.hph{margin-bottom:calc(56vw * -.4)}}
 </style></head><body><video class="bgv" muted loop playsinline preload="none" poster="fl/p_a.webp" data-d="vid/fa.mp4" data-m="vid/fa-m.mp4" aria-hidden="true"></video><video class="bgv" muted loop playsinline preload="none" poster="fl/p_b.webp" data-d="vid/fb.mp4" data-m="vid/fb-m.mp4" aria-hidden="true"></video><video class="bgv" muted loop playsinline preload="none" poster="fl/p_c.webp" data-d="vid/fc.mp4" data-m="vid/fc-m.mp4" aria-hidden="true"></video><video class="bgv" muted loop playsinline preload="none" poster="fl/p_d.webp" data-d="vid/fd.mp4" data-m="vid/fd-m.mp4" aria-hidden="true"></video>
 <header class="nav"><a class="logo" href="index.html" aria-label="Вільно"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span><span>Вільно</span></a>
 <nav><a href="#how">Як це працює</a><a href="pricing.html">Ціна</a><a href="guide.html">Урок за 2 хвилини</a></nav><a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></header>

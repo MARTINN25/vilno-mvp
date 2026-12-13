@@ -287,11 +287,9 @@ h2{font-size:clamp(42px,5.8vw,96px)}
 
 .word{max-width:1400px;margin:clamp(40px,6vw,90px) auto 0;padding:0 0 clamp(20px,3vw,40px)}
 .word img{width:100%}
-.js .word img{clip-path:inset(0 100% 0 0);transition:clip-path 1300ms steps(30)}
-.js .word.in img{clip-path:inset(0 0 0 0)}
+
 .stc{display:block;height:clamp(84px,9vw,130px);width:auto;margin:0 auto 26px}
-.js .stc{clip-path:inset(100% 0 0 0);transition:clip-path 1400ms steps(16)}
-.js .stc.in{clip-path:inset(0 0 0 0)}
+
 .fq2{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,80px);max-width:1280px;margin:0 auto;align-items:start}
 .fql{position:sticky;top:40px}
 .fql h2{font-size:clamp(42px,4.8vw,80px)}
@@ -303,7 +301,7 @@ h2{font-size:clamp(42px,5.8vw,96px)}
 .how,.fq2{position:relative}
 .how .orn.a{left:22px;top:180px}.how .orn.b{right:22px;top:520px}.fq2 .orn.a{right:22px;top:60px}
 @media (max-width:1300px){.orn{display:none}}
-.js .orn{clip-path:inset(0 0 100% 0);transition:clip-path 1200ms steps(14)}.js .orn.in{clip-path:inset(0)}
+
 
 .deco{position:absolute;pointer-events:none;z-index:0;height:auto}
 .deco.t1{width:96px}.deco.t2{width:66px}
@@ -311,7 +309,7 @@ h2{font-size:clamp(42px,5.8vw,96px)}
 .base .deco.a{right:30px;bottom:30px}.base .deco.b{right:128px;bottom:30px}.base .deco.c{left:30px;bottom:30px}
 .paysec .orn.a{left:22px;top:60px}.paysec .orn.b{right:22px;bottom:60px}
 @media (max-width:1300px){.deco{display:none}}
-.js .deco{clip-path:inset(100% 0 0 0);transition:clip-path 1200ms steps(14)}.js .deco.in{clip-path:inset(0)}
+
 /* faq composition */
 .fq3{position:relative;margin:10px 10px 0;border-radius:var(--rad);background:linear-gradient(180deg,#fff 0%,#F4F8F5 100%);padding:var(--sec) var(--in) clamp(150px,13vw,210px);overflow:hidden;overflow:clip}
 .fq3 .sh{position:relative;z-index:2}
@@ -319,8 +317,7 @@ h2{font-size:clamp(42px,5.8vw,96px)}
 .fq3 .fqa{position:absolute;bottom:0;z-index:1;width:min(17vw,250px);height:auto;pointer-events:none}
 .fq3 .fqa.l{left:clamp(10px,3vw,50px)}.fq3 .fqa.r{right:clamp(10px,3vw,50px)}
 .fq3 .fqs{position:absolute;right:clamp(20px,6vw,110px);top:clamp(40px,6vw,90px);width:clamp(50px,5vw,80px);height:auto;pointer-events:none;opacity:.95}
-.js .fq3 .fqa,.js .fq3 .fqs{clip-path:inset(100% 0 0 0);transition:clip-path 1600ms steps(18)}.js .fq3 .fqa.in,.js .fq3 .fqs.in{clip-path:inset(0)}
-.fq3 .fqa.r.in{transition-delay:300ms}
+
 @media (max-width:980px){.fq3{padding-bottom:46vw}.fq3 .fqa{width:44vw}.fq3 .fqs{display:none}}
 
 /* reveal */

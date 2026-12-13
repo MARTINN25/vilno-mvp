@@ -1,23 +1,25 @@
 <!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Вільно — бронювання будиночків без переписки</title>
+<link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-180.png">
+<meta property="og:title" content="Вільно — бронювання будиночків без переписки"><meta property="og:description" content="Гість сам бачить вільні дати й ціну та бронює за вашим посиланням."><meta property="og:image" content="https://martinn25.github.io/vilno-mvp/site/img/og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Гість сам бачить вільні дати й ціну та бронює за вашим посиланням. Календар, записи й гроші ваших будиночків в одному застосунку.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--ink:#13201A;--mute:#5A665F;--line:rgba(19,32,26,.1);--g:#1D5B3F;--g2:#2A7553;--deep:#0E261B;--o:#E8563F;--o2:#D2432D;--sun:#F28A5B;
+:root{--ink:#13201A;--mute:#46524B;--line:rgba(19,32,26,.1);--g:#1D5B3F;--g2:#2A7553;--deep:#0E261B;--o:#E8563F;--o2:#D2432D;--sun:#F28A5B;
 --oT:rgba(242,138,91,.2);--gT:rgba(64,160,110,.16);--ease:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1);--pad:clamp(10px,1.1vw,16px);--in:clamp(22px,5vw,88px);--rad:28px;--r2:20px;--sec:clamp(100px,11vw,180px)}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{font:17px/1.55 Onest,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"ss01","cv01"}
+body{font:18px/1.55 "Golos Text",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 img,video{display:block;max-width:100%}img{height:auto}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
-h1,h2,h3{font-weight:500;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}p{text-wrap:pretty}
-h2{font-size:clamp(40px,5vw,80px)}
+h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1;text-wrap:balance}p{text-wrap:pretty}
+h2{font-size:clamp(42px,5.8vw,96px)}
 .ac{color:var(--g)}
 .sec{padding:var(--sec) var(--in)}
-.sh{text-align:center;max-width:900px;margin:0 auto clamp(48px,6vw,90px)}
-.sh p{font-size:clamp(17px,1.35vw,20px);color:var(--mute);margin-top:22px}
+.sh{text-align:center;max-width:1100px;margin:0 auto clamp(48px,6vw,90px)}
+.sh p{font-size:clamp(18px,1.5vw,22px);color:var(--mute);margin-top:24px;line-height:1.5}
 .card{position:relative;margin:0 10px;border-radius:var(--rad);overflow:hidden;overflow:clip;isolation:isolate}
 .nz::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(img/noise.png);opacity:.7;border-radius:inherit}
 
@@ -27,13 +29,14 @@ h2{font-size:clamp(40px,5vw,80px)}
 .logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:21px;letter-spacing:-.025em}
 
 /* buttons */
-.pill{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 5px 0 20px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:-.01em;background:var(--o);color:#fff;white-space:nowrap;transition:transform 160ms var(--ease),background-color 200ms ease}
-.pill .ar{width:32px;height:32px;padding:8px;border-radius:50%;background:rgba(255,255,255,.2);transition:transform 260ms var(--ease)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:48px;padding:0 6px 0 22px;border-radius:999px;font-weight:600;font-size:16px;letter-spacing:-.01em;background:var(--o);color:#fff;white-space:nowrap;transition:transform 160ms var(--ease),background-color 200ms ease}
+.pill .ar{width:36px;height:36px;padding:9px;border-radius:50%;background:rgba(255,255,255,.2);transition:transform 260ms var(--ease)}
 .pill:active{transform:scale(.97)}
-.pill.w{background:#fff;color:var(--ink)}.pill.w .ar{background:var(--ink);color:#fff}
+.pill.gh{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}.pill.gh .ar{background:rgba(255,255,255,.18)}
+.pill.gl{background:#EEF3F0;color:var(--ink)}.pill.gl .ar{background:#fff}
 .pill.dk{background:var(--ink);color:#fff}.pill.dk .ar{background:rgba(255,255,255,.14)}
-.pill.sm{height:42px;padding:0 5px 0 18px;font-size:15px;gap:8px}
-@media (hover:hover) and (pointer:fine){.pill:hover{background:var(--o2)}.pill.w:hover{background:#fff}.pill.dk:hover{background:#000}.pill:hover .ar{transform:translateX(3px)}}
+
+@media (hover:hover) and (pointer:fine){.pill:hover{background:var(--o2)}.pill.gh:hover{background:rgba(255,255,255,.22)}.pill.gl:hover{background:#E4ECE7}.pill:hover .ar{transform:translateX(3px)}}
 .pill:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid rgba(232,86,63,.55);outline-offset:3px}
 .tlink{font-weight:600;font-size:15px;border-bottom:1.5px solid currentColor;padding-bottom:2px;opacity:.85;transition:opacity 200ms ease}
 @media (hover:hover){.tlink:hover{opacity:1}}
@@ -77,28 +80,29 @@ h2{font-size:clamp(40px,5vw,80px)}
 .nav .pill{justify-self:end}
 
 /* hero: full-bleed */
-.hero{position:relative;margin:10px 10px 0;border-radius:var(--rad);min-height:max(680px,calc(100svh - 20px));display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;overflow:hidden;overflow:clip;isolation:isolate;padding:clamp(124px,17vh,190px) var(--in) 0}
-.hbg{position:absolute;inset:0;z-index:-2;background:#22301f}
+.hero{position:relative;z-index:3;margin:10px 10px 0;border-radius:var(--rad);min-height:max(680px,calc(100svh - 20px));display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;isolation:isolate;padding:clamp(120px,16vh,180px) var(--in) 0}
+.hbg{position:absolute;inset:0;z-index:-2;background:#22301f;border-radius:inherit;overflow:hidden}
 .hbg img,.hbg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .hbg video{opacity:0;transition:opacity 1200ms ease}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,12,9,.66) 0%,rgba(5,12,9,.34) 34%,rgba(5,12,9,.06) 58%,rgba(5,12,9,.3) 100%)}
-.hero h1{font-size:clamp(50px,6.6vw,108px);max-width:12em;margin:0 auto;text-shadow:0 2px 40px rgba(0,0,0,.18)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,rgba(5,12,9,.66) 0%,rgba(5,12,9,.34) 34%,rgba(5,12,9,.06) 58%,rgba(5,12,9,.3) 100%)}
+.hero h1{font-size:clamp(52px,7.6vw,128px);letter-spacing:-.05em;max-width:12em;margin:0 auto;text-shadow:0 2px 40px rgba(0,0,0,.18)}
 .hero h1 .ac{color:#FFC7A6}
-.hero .lead{font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:rgba(255,255,255,.86);max-width:31em;margin:26px auto 0}
+.hero .lead{font-size:clamp(18px,1.55vw,23px);line-height:1.45;color:rgba(255,255,255,.9);max-width:30em;margin:26px auto 0}
 .hero .lead strong{font-weight:600;color:#fff}
 .hero .cta{display:flex;justify-content:center;align-items:center;gap:26px;flex-wrap:wrap;margin-top:36px}
-.hero .tlink{color:#fff}
-.hph{position:relative;width:clamp(250px,21vw,330px);margin:auto auto calc(clamp(250px,21vw,330px)*-1.08);padding-top:clamp(36px,5vh,64px)}
+.hero .micro{margin-top:16px;font-size:15px;color:rgba(255,255,255,.78)}
+.hph{position:relative;width:clamp(250px,20vw,320px);margin:auto auto calc(clamp(250px,20vw,320px) * -.62);padding-top:clamp(32px,4vh,56px)}
 .hph .ph{filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
 .js .hph{opacity:0;transform:translateY(90px);transition:opacity 1100ms var(--ease) 420ms,transform 1300ms var(--ease) 420ms}
 .js .hero.in .hph{opacity:1;transform:none}
 /* problem: pinned story */
-.prob{position:relative;isolation:isolate;margin:10px 10px 0;border-radius:var(--rad)}
+.prob{position:relative;z-index:1;isolation:isolate;margin:10px 10px 0;border-radius:var(--rad)}
+.prob .pin-in{padding-top:clamp(120px,14vh,170px)}
 .prob::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,#fff 0%,rgba(64,160,110,.1) 16%,rgba(242,138,91,.1) 50%,rgba(64,160,110,.07) 74%,#fff 100%)}
 .pin{height:280svh}
 .pin-in{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 var(--in);overflow:hidden}
 .prob h2,.prob .sub{text-align:center;position:relative;z-index:4}
-.prob .sub{font-size:clamp(17px,1.35vw,20px);color:var(--mute);margin-top:18px}
+.prob .sub{font-size:clamp(18px,1.5vw,22px);color:var(--mute);margin-top:18px}
 .pst{position:relative;width:min(1100px,100%);height:min(56svh,520px);margin-top:clamp(28px,4vh,48px)}
 .phw{position:absolute;left:50%;top:0;translate:-50% 0;height:100%;aspect-ratio:4/5}
 .pst .pho{position:absolute;inset:0;border-radius:var(--rad);overflow:hidden;box-shadow:0 50px 90px -50px rgba(60,40,25,.5)}
@@ -114,14 +118,15 @@ h2{font-size:clamp(40px,5vw,80px)}
 
 /* owner / guest */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 calc(10px - var(--in))}
-.dc{position:relative;border-radius:var(--rad);overflow:hidden;aspect-ratio:4/5.3;color:#fff;background:#0E1F17}
-.dc>img{position:absolute;left:0;right:0;top:-3%;width:100%;height:84%;object-fit:cover;object-position:50% 30%}
+.dc{position:relative;border-radius:var(--rad);overflow:hidden;height:min(calc(100svh - 20px),calc((50vw - 15px) * 1.32));color:#fff;background:#0E1F17}
+.dc>img{position:absolute;left:0;right:0;top:-3%;width:100%;height:86%;object-fit:cover;object-position:50% 42%}
 .dc::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,14,10,.42) 0%,rgba(6,14,10,0) 18%,rgba(6,14,10,0) 50%,#0E1F17 78%)}
 .dc>div{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3vw,44px)}
 .dc h3{text-align:center;font-size:clamp(20px,1.6vw,24px);letter-spacing:-.01em}
-.dc p{font-size:clamp(22px,2vw,30px);line-height:1.2;letter-spacing:-.025em;font-weight:500;max-width:16em;margin-bottom:24px}
+.dc p{font-size:clamp(24px,2.2vw,34px);line-height:1.15;letter-spacing:-.03em;font-weight:600;max-width:16em;margin-bottom:24px}
 .js .dc{clip-path:inset(0 0 100% 0 round var(--rad));transition:clip-path 1200ms var(--eio)}
-.js .dc.up{clip-path:inset(100% 0 0 0 round var(--rad))}
+.js .dc.up{clip-path:inset(100% 0 0 0 round var(--rad));transition-delay:450ms}
+.js .dc.up>img{transition-delay:450ms}.js .dc.up>div>*{transition-delay:1150ms}
 .js .dc.in{clip-path:inset(0 0 0 0 round var(--rad))}
 .js .dc>img{transform:scale(1.12);transition:transform 1600ms var(--ease)}.js .dc.in>img{transform:none}
 .js .dc>div>*{opacity:0;transform:translateY(16px);transition:opacity 700ms var(--ease) 700ms,transform 800ms var(--ease) 700ms}.js .dc.in>div>*{opacity:1;transform:none}
@@ -136,8 +141,8 @@ h2{font-size:clamp(40px,5vw,80px)}
 .st{min-height:76svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .st .no{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#EEF3F0;font-size:16px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;transition:background-color 300ms ease,color 300ms ease}
 .st h3,.st p{align-self:stretch}
-.st h3{font-size:clamp(34px,3.4vw,56px);margin-top:12px}
-.st p{font-size:clamp(17px,1.3vw,19px);color:var(--mute);margin-top:18px;max-width:25em}
+.st h3{font-size:clamp(36px,3.8vw,62px);margin-top:18px}
+.st p{font-size:clamp(18px,1.4vw,21px);color:var(--mute);margin-top:18px;max-width:24em;line-height:1.5}
 .js .st{opacity:.28;transition:opacity 500ms ease}.js .st.on{opacity:1}.st.on .no{background:var(--o);color:#fff}
 .stm{display:none}
 .stk{position:sticky;top:0;height:100svh;display:flex;align-items:center}
@@ -189,8 +194,8 @@ h2{font-size:clamp(40px,5vw,80px)}
 .auto{background:linear-gradient(180deg,#F1F7F3,#fff 70%)}
 .apin{height:230svh}
 .ain{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;padding:0 var(--in);max-width:1320px;margin:0 auto}
-.at h2{font-size:clamp(38px,4.2vw,66px)}
-.at p{font-size:clamp(17px,1.35vw,20px);color:var(--mute);margin-top:22px;max-width:27em}
+.at h2{font-size:clamp(40px,4.6vw,76px)}
+.at p{font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:var(--mute);margin-top:22px;max-width:27em}
 .acnt{display:flex;align-items:center;gap:18px;margin-top:40px}
 .acnt b{font-size:clamp(84px,9vw,140px);line-height:.85;font-weight:600;letter-spacing:-.06em;color:var(--g);font-variant-numeric:tabular-nums;min-width:1ch}
 .acnt span{font-size:17px;line-height:1.35;color:var(--mute)}
@@ -231,7 +236,7 @@ h2{font-size:clamp(40px,5vw,80px)}
 .faq summary i::before,.faq summary i::after{content:"";position:absolute;left:14px;right:14px;top:20px;height:2px;border-radius:2px;background:var(--ink);transition:background-color 200ms ease}
 .faq summary i::after{transform:rotate(90deg)}
 .faq details[open] summary i{transform:rotate(45deg);background:var(--o)}.faq details[open] summary i::before,.faq details[open] summary i::after{background:#fff}
-.faq details p{padding:0 60px 24px 0;color:var(--mute);font-size:17.5px}
+.faq details p{padding:0 60px 24px 0;color:var(--mute);font-size:18px;line-height:1.55}
 .faq details[open] p{animation:fq 320ms var(--ease)}
 @keyframes fq{from{opacity:0;transform:translateY(-6px)}}
 
@@ -268,14 +273,16 @@ h2{font-size:clamp(40px,5vw,80px)}
 .sw{display:inline-block;white-space:pre}
 .js [data-split] .sw{opacity:0;transform:translateY(.35em);filter:blur(8px);transition:opacity 700ms var(--ease),transform 900ms var(--ease),filter 700ms var(--ease);transition-delay:calc(var(--i)*55ms)}
 .js [data-split].in .sw{opacity:1;transform:none;filter:blur(0)}
-.js .hero .lead,.js .hero .cta{opacity:0;transform:translateY(14px);filter:blur(4px);transition:opacity 800ms var(--ease),transform 900ms var(--ease),filter 800ms var(--ease)}
-.js .hero.in .lead{opacity:1;transform:none;filter:blur(0);transition-delay:320ms}.js .hero.in .cta{opacity:1;transform:none;filter:blur(0);transition-delay:440ms}
+.js .hero .lead,.js .hero .cta,.js .hero .micro{opacity:0;transform:translateY(14px);filter:blur(4px);transition:opacity 800ms var(--ease),transform 900ms var(--ease),filter 800ms var(--ease)}
+.js .hero.in .lead{opacity:1;transform:none;filter:blur(0);transition-delay:320ms}.js .hero.in .cta{opacity:1;transform:none;filter:blur(0);transition-delay:440ms}.js .hero.in .micro{opacity:1;transform:none;filter:blur(0);transition-delay:540ms}
 
 @supports (animation-timeline:view()){
  @media (prefers-reduced-motion:no-preference){
   .hbg img,.hbg video{animation:hz linear both;animation-timeline:scroll(root);animation-range:0 100vh}
   .hph .ph{animation:rise linear both;animation-timeline:scroll(root);animation-range:0 90vh}
   .dc>img{animation:par linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  .card,.paysec{animation:secin linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+  .duo .dc>div{animation:none}
   .fin>.fab{animation:fabp linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
   .fst{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
   .word{animation:wd linear both;animation-timeline:view();animation-range:entry 0% cover 70%}
@@ -283,11 +290,12 @@ h2{font-size:clamp(40px,5vw,80px)}
  }
 }
 @keyframes hz{from{transform:scale(1)}to{transform:scale(1.1)}}
-@keyframes rise{from{transform:none}to{transform:translateY(-110px)}}
+@keyframes rise{from{transform:none}to{transform:translateY(-140px)}}
 @keyframes pp{from{translate:-50% 40px}to{translate:-50% -30px}}
 @keyframes bpp{from{translate:0 40px}to{translate:0 -40px}}
 @keyframes par{from{transform:translateY(-3%)}to{transform:translateY(3%)}}
 @keyframes fabp{from{transform:scale(1.12) translateY(-2%)}to{transform:scale(1.02) translateY(2%)}}
+@keyframes secin{from{transform:translateY(70px) scale(.96);opacity:.5}to{transform:none;opacity:1}}
 @keyframes up{from{transform:translateY(120px)}to{transform:none}}
 @keyframes wd{from{transform:translateY(35%);opacity:.2}to{transform:none;opacity:1}}
 
@@ -295,13 +303,13 @@ h2{font-size:clamp(40px,5vw,80px)}
  :root{--in:20px;--rad:24px}
  .nav{grid-template-columns:1fr auto;padding:18px 20px 0}.nav nav{display:none}
  .hero{padding:100px 20px 0;min-height:max(640px,100svh)}
- .hph{width:58vw;margin-bottom:calc(58vw * -1.12)}
+ .hph{width:56vw;margin-bottom:calc(56vw * -.7)}
  .apin{height:auto}.ain{position:relative;height:auto;grid-template-columns:1fr;padding:var(--sec) 20px}.afeed{height:auto;padding:22px 14px}.acnt{margin-top:26px}
  .pstage{grid-template-columns:1fr}.pph{order:-1;justify-self:center;width:62vw}.pcol:first-child .pf{text-align:left}
  .seg button{padding:0 12px;font-size:14px}
  .hero h1{font-size:clamp(40px,11.4vw,56px)}
  .hero .lead{font-size:17px;margin-top:18px}
- .hero .cta{flex-direction:column;gap:16px;margin-top:28px}.hero .cta .pill{width:100%;justify-content:space-between}
+ .hero .cta{flex-direction:column;gap:10px;margin-top:28px;width:100%}.hero .cta .pill{width:100%;justify-content:space-between}
  .pin{height:auto}.pin-in{position:relative;height:auto;padding:var(--sec) 20px}
  .pst{height:auto;display:grid;gap:12px;justify-items:center;margin-top:30px}
  .phw{position:relative;left:auto;translate:none;height:auto;width:100%;max-width:420px;margin-bottom:8px}
@@ -309,7 +317,7 @@ h2{font-size:clamp(40px,5vw,80px)}
  .msg:nth-child(odd){justify-content:flex-start}.msg:nth-child(even){justify-content:flex-end}
  .m5,.m6{display:none}.cnt{right:-4px;top:-10px}
  .duo{grid-template-columns:1fr;margin:0 -10px}
- .dc{aspect-ratio:auto;display:flex;flex-direction:column}.dc>img{position:relative;top:auto;height:auto;aspect-ratio:1/1.08}
+ .dc{aspect-ratio:auto;height:auto;display:flex;flex-direction:column}.dc>img{position:relative;top:auto;height:auto;aspect-ratio:1/1.08}
  .dc::after{background:linear-gradient(180deg,rgba(6,14,10,.42) 0%,rgba(6,14,10,0) 18%,rgba(6,14,10,0) 40%,#0E1F17 62%)}
  .dc>div{position:static;padding:6px 22px 24px;margin-top:-18px}.dc>div>*{position:relative;z-index:2}.dc>div>h3{position:absolute;left:0;right:0;top:22px}
  .how .hg{grid-template-columns:1fr}.stk{display:none}
@@ -329,13 +337,14 @@ h2{font-size:clamp(40px,5vw,80px)}
 .js #pst.mob .mi{opacity:0;transform:translateY(16px);transition:opacity 520ms var(--ease),transform 640ms var(--ease);transition-delay:var(--d)}
 .js #pst.mob.in .mi{opacity:1;transform:none}</style></head><body>
 <header class="nav"><a class="logo" href="index.html" aria-label="Вільно"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span><span>Вільно</span></a>
-<nav><a href="#how">Як це працює</a><a href="pricing.html">Ціна</a><a href="guide.html">Урок за 2 хвилини</a></nav><a class="pill w sm" href="https://app.vilno.pro/#welcome"><span>Спробувати</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></header>
+<nav><a href="#how">Як це працює</a><a href="pricing.html">Ціна</a><a href="guide.html">Урок за 2 хвилини</a></nav><a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></header>
 <main>
 <section class="hero" id="hero">
  <div class="hbg"><img src="img/hero-p.webp" alt="" width="1280" height="720" fetchpriority="high"><video id="hvid" muted loop playsinline preload="none" aria-hidden="true"></video></div>
  <h1><span class="lu" style="--d:0ms"><span>Бронювання будиночків</span></span><span class="lu" style="--d:110ms"><span><span class="ac">без переписки.</span></span></span></h1>
- <p class="lead">Обрали дати, надіслали посилання — гість бронює сам. Рахунок, нагадування й вільні дати Вільно веде без вас. Один будиночок — <strong>безкоштовно</strong> назавжди.</p>
- <div class="cta"><a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати безкоштовно</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="tlink" href="https://app.vilno.pro/#free">Подивитися демо</a></div>
+ <p class="lead">Надсилаєте гостю посилання — він сам бачить вільні дати й ціну та бронює. Рахунок, нагадування й календар Вільно веде без вас.</p>
+ <div class="cta"><a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати безкоштовно</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="pill gh" href="https://app.vilno.pro/#free"><span>Подивитися демо</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+ <p class="micro">Один будиночок — безкоштовно назавжди</p>
  <div class="hph"><div class="ph "><div class="scr" style="left:6.155%;top:2.682%;width:87.865%;height:94.585%"><img class="sc on" data-k="offer2" src="img/scr-offer2.webp" alt="Застосунок Вільно: вільні будиночки з цінами" width="683" height="1513" loading="lazy"><div class="bns" id="bns"><div class="bn on"><span class="ni"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span></span><div><b>Нова заявка</b><span>Оксана · «З чаном», 20–22 грудня</span></div><small>зараз</small></div><div class="bn"><span class="ni"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span></span><div><b>Оплачено · 5 600 ₴</b><span>Ірина Савчук · на вашу картку</span></div><small>зараз</small></div><div class="bn"><span class="ni"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span></span><div><b>Гість обрав дати</b><span>«Біля озера» · 2 ночі · 2 гості</span></div><small>зараз</small></div></div><div class="sk" aria-hidden="true"><i style="height:3%;width:48%"></i><i style="height:11%"></i><i style="height:4%;width:62%"></i><i style="height:11%"></i><i style="height:11%"></i><i style="height:11%"></i><i style="height:7%;width:70%"></i></div><span class="tap" aria-hidden="true"></span></div><img class="fr" src="img/frame.webp" alt="" width="486" height="1000" loading="lazy"></div></div>
 </section>
 
@@ -349,8 +358,8 @@ h2{font-size:clamp(40px,5vw,80px)}
 <section class="sec" style="padding-top:clamp(40px,5vw,80px)">
  <div class="sh"><h2 data-split>Гість пише — <span class="ac">Вільно</span> відповідає</h2><p class="rv" style="--d:150ms">Календар, ціни й бронювання ваших будиночків в одному застосунку. Без сайту, без Booking і без зошита.</p></div>
  <div class="duo">
-  <div class="dc dn" id="dc1"><img src="img/mk-owner.webp" alt="Власник надсилає гостю пропозицію з телефона" width="1100" height="1376" loading="lazy"><div><h3>Для власника</h3><div><p>Обираєте дати — пропозиція з фото й цінами готова за два дотики.</p><a class="pill w" href="#how"><span>Як це працює</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
-  <div class="dc up" id="dc2"><img src="img/mk-guest.webp" alt="Гість бронює будиночок на своєму телефоні" width="1100" height="1376" loading="lazy"><div><h3>Для гостя</h3><div><p>Гість бачить вільні дати й бронює сам, навіть коли ви спите.</p><a class="pill w" href="https://app.vilno.pro/#free"><span>Подивитися демо</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
+  <div class="dc dn" id="dc1"><img src="img/mk-owner.webp" alt="Власник надсилає гостю пропозицію з телефона" width="1100" height="1376" loading="lazy"><div><h3>Для власника</h3><div><p>Обираєте дати — пропозиція з фото й цінами готова за два дотики.</p><a class="pill gh" href="#how"><span>Як це працює</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
+  <div class="dc up" id="dc2"><img src="img/mk-guest.webp" alt="Гість бронює будиночок на своєму телефоні" width="1100" height="1376" loading="lazy"><div><h3>Для гостя</h3><div><p>Гість бачить вільні дати й бронює сам, навіть коли ви спите.</p><a class="pill gh" href="https://app.vilno.pro/#free"><span>Подивитися демо</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
  </div>
 </section>
 
@@ -390,7 +399,7 @@ h2{font-size:clamp(40px,5vw,80px)}
 <section class="card fin">
  <img class="fab" src="img/dusk.webp" alt="" width="2688" height="1512" loading="lazy">
  <h2 data-split>Спробуйте <span class="ac">на своїх</span> будиночках</h2><p class="rv" style="--d:150ms">Додайте перший будиночок і надішліть гостю посилання вже сьогодні. Менше переписки — більше часу на своє.</p>
- <div class="cta rv" style="--d:220ms"><a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати безкоштовно</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="tlink" href="guide.html">Урок за 2 хвилини</a></div>
+ <div class="cta rv" style="--d:220ms"><a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати безкоштовно</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="pill gh" href="guide.html"><span>Урок за 2 хвилини</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
  <p class="free rv" style="--d:280ms">Один будиночок — безкоштовно назавжди. <a href="pricing.html">Ціни на більше будиночків</a></p>
  <div class="fst"><div class="ph "><div class="scr" style="left:6.155%;top:2.682%;width:87.865%;height:94.585%"><img class="sc on" data-k="news" src="img/scr-news.webp" alt="Події в застосунку Вільно" width="683" height="1513" loading="lazy"><div class="sk" aria-hidden="true"><i style="height:3%;width:48%"></i><i style="height:11%"></i><i style="height:4%;width:62%"></i><i style="height:11%"></i><i style="height:11%"></i><i style="height:11%"></i><i style="height:7%;width:70%"></i></div><span class="tap" aria-hidden="true"></span></div><img class="fr" src="img/frame.webp" alt="" width="486" height="1000" loading="lazy"></div></div>
 </section>

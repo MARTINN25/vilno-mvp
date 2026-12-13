@@ -1,8 +1,8 @@
 <!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Ціна — Вільно</title>
+<title>Ціна — Вільно: 499 ₴ на місяць без комісії з броней</title>
 <link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-180.png">
-<meta property="og:title" content="Ціна — Вільно"><meta property="og:description" content="Один будиночок — безкоштовно. Уся база — 499 ₴ на місяць. Без комісії з броней."><meta property="og:image" content="https://martinn25.github.io/vilno-mvp/site/img/og.jpg">
-<meta name="description" content="Один будиночок — безкоштовно назавжди. Уся база — 499 ₴ на місяць, 14 днів без картки. Без комісії з броней.">
+<meta property="og:title" content="Booking бере 15% з кожної броні. Вільно — 499 ₴ за все."><meta property="og:description" content="Безліміт будиночків, своя сторінка бронювання, гості платять напряму вам. 14 днів безкоштовно."><meta property="og:image" content="https://martinn25.github.io/vilno-mvp/site/img/og.jpg">
+<meta name="description" content="Безліміт будиночків, своя сторінка бронювання й пропозиції в месенджери за 499 ₴ на місяць. Без комісії з броней. Один будиночок — безкоштовно назавжди.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
@@ -494,45 +494,99 @@ button:focus:not(:focus-visible){outline:none}
 
 .nav nav a[aria-current]{opacity:1;color:var(--g);font-weight:600}
 .ul{color:var(--g);font-weight:600;text-decoration:underline;text-underline-offset:4px}
-/* hero + plans */
+.ni .lg{width:100%;height:100%}
 .hp{min-height:0;padding-bottom:clamp(40px,5vw,72px)}
-.hp .hbg{background:linear-gradient(180deg,#fff 0%,rgba(64,160,110,.1) 30%,rgba(242,138,91,.1) 70%,#fff 100%)}
-.hp h1{font-size:clamp(42px,min(5.6vw,10vh),92px);max-width:none}
-.hp .orn.a{left:clamp(16px,3vw,50px);bottom:120px}.hp .orn.b{right:clamp(16px,3vw,50px);bottom:300px}
-@media (max-width:1300px){.hp .orn{display:none}}
-.plans{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;width:min(1080px,100%);margin:clamp(40px,5vw,64px) auto 0;text-align:left;align-items:stretch}
+.hp .hbg{background:linear-gradient(180deg,#fff 0%,rgba(242,138,91,.07) 35%,rgba(64,160,110,.035) 70%,#fff 100%)}
+.hp h1{font-size:clamp(40px,min(5.2vw,9.5vh),86px);max-width:15em}
+.hp .cta .pill.wh,.cout .pill.wh{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 14px 30px -20px rgba(19,32,26,.4)}
+.live{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(1000px,100%);margin:clamp(40px,5vw,64px) auto 0;text-align:left}
+.lc{border-radius:var(--rad);background:#fff;padding:22px 22px 18px;box-shadow:0 0 0 1px var(--line),0 40px 80px -56px rgba(19,32,26,.45)}
+.lh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.lh b{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.lh>span:last-child{margin-left:auto;font-size:13.5px;color:var(--mute);background:#F4F6F5;border-radius:999px;padding:5px 11px}
+.lh .ni{width:30px;height:30px}.lh .ni .lg{border-radius:9px;box-shadow:none}
+.lc ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;min-height:calc(6 * 52px);align-content:start}
+.lc li{display:flex;align-items:center;justify-content:space-between;gap:12px;height:46px;padding:0 14px;border-radius:14px;background:#F6F8F7;opacity:0;transform:translateY(10px) scale(.98);transition:opacity 340ms var(--ease),transform 440ms var(--ease)}
+.lc li.on{opacity:1;transform:none}
+.lc li span{display:flex;align-items:baseline;gap:8px;min-width:0}
+.lc li b{font-size:15.5px;font-weight:600;white-space:nowrap}
+.lc li small{font-size:13px;color:var(--mute);white-space:nowrap}
+.lc li em{font-style:normal;font-weight:600;font-size:15.5px;color:#C2412C;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lc li em.z{color:var(--g)}
+.lt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;padding:14px 4px 0}
+.lt span{font-size:15px;color:var(--mute)}
+.lt b{font-size:clamp(26px,2.6vw,36px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.lb .lt b{color:#C2412C}
+.lv{box-shadow:0 0 0 2px rgba(232,86,63,.55),0 40px 80px -50px rgba(232,86,63,.45)}
+.ldiff{grid-column:1/-1;display:flex;justify-content:center;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:8px}
+.ldiff span{font-size:18px;color:var(--mute)}
+.ldiff b{font-size:clamp(44px,5.2vw,76px);font-weight:600;letter-spacing:-.05em;color:var(--o);font-variant-numeric:tabular-nums;line-height:1}
+.js .hp .live{opacity:0;transform:translateY(24px);transition:opacity 900ms var(--ease) 520ms,transform 1000ms var(--ease) 520ms}
+.js .hp.in .live{opacity:1;transform:none}
+.fq3::before{background:linear-gradient(180deg,#fff 0%,rgba(242,138,91,.07) 35%,rgba(64,160,110,.035) 70%,#fff 100%)}
+.gets,.plansec,.calc{position:relative;isolation:isolate;margin:10px 10px 0;border-radius:var(--rad)}
+.plansec::before,.gets::before,.calc::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,#fff 0%,rgba(242,138,91,.07) 35%,rgba(64,160,110,.035) 70%,#fff 100%)}
+.gg{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(30px,4vw,70px);align-items:center;max-width:1180px;margin:0 auto}
+.fes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fe{border-radius:var(--r2);background:rgba(255,255,255,.9);box-shadow:0 0 0 1px var(--line);padding:24px 22px}
+.fei{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#FFF1E8;color:var(--o)}
+.fei svg{width:22px;height:22px}
+.fe b{display:block;margin-top:16px;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.fe p{margin-top:6px;font-size:15.5px;line-height:1.5;color:var(--mute)}
+.fe:nth-child(1) .fei,.fe:nth-child(2) .fei{background:var(--o);color:#fff}
+.gph{position:relative;display:grid;justify-items:center}
+.gph .ph{width:min(300px,100%)}
+.gph p{margin-top:16px;font-size:15px;color:var(--mute)}
+.gst{position:absolute;left:50%;bottom:40px;width:120%;max-width:none;transform:translateX(-50%);z-index:-1;opacity:.9}
+.cmp{padding-top:clamp(40px,5vw,80px)}
+.tw{max-width:1000px;margin:0 auto;overflow-x:auto;border-radius:var(--rad);background:#fff;box-shadow:0 0 0 1px var(--line),0 40px 80px -60px rgba(19,32,26,.45)}
+.tw table{width:100%;min-width:620px;border-collapse:collapse;font-size:17px}
+.tw th,.tw td{padding:18px 20px;text-align:center}
+.tw thead th{font-size:16px;font-weight:600;color:var(--mute);padding-top:24px}
+.tw thead th.w{color:var(--ink)}
+.tw thead th.w .ni{display:inline-block;width:26px;height:26px;vertical-align:-7px;margin-right:8px}.tw thead th.w .ni .lg{border-radius:8px;box-shadow:none}
+.tw tbody th{text-align:left;font-weight:500;color:var(--ink)}
+.tw tbody tr:nth-child(odd){background:#F8FAF9}
+.tw td{color:var(--mute);font-variant-numeric:tabular-nums}
+.tw td.w,.tw th.w{background:rgba(232,86,63,.07)}
+.tw td.w{color:var(--ink);font-weight:600}
+.tw tbody tr:first-child td.w{color:var(--o);font-size:22px}
+.tw i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%}
+.tw i svg{width:16px;height:16px}
+.tw i.ok{background:var(--o);color:#fff}.tw i.no{background:#EEF1EF;color:#9AA39E}
+.cnote{text-align:center;color:var(--mute);font-size:15px;margin:20px auto 0;max-width:46em;line-height:1.55}
+.plans{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;width:min(1080px,100%);margin:0 auto;text-align:left;align-items:stretch}
 .plan{position:relative;display:flex;flex-direction:column;padding:clamp(26px,3vw,40px);border-radius:var(--rad);background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -44px rgba(19,32,26,.35)}
 .plan h3{font-size:clamp(24px,2vw,30px);letter-spacing:-.03em}
 .plan .amt{display:flex;align-items:baseline;gap:10px;margin-top:22px}
 .plan .amt b{font-size:clamp(64px,7vw,104px);font-weight:600;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
 .plan .amt span{font-size:18px;color:var(--mute)}
 .plan .pn{margin-top:12px;font-size:16px;color:var(--mute);min-height:1.5em}
-.plan ul{list-style:none;margin:26px 0 32px;display:grid;gap:14px}
+.plan ul{list-style:none;padding:0;margin:26px 0 32px;display:grid;gap:14px}
 .plan li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.4}
-.plan li i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#EAF2EC;color:var(--g)}
+.plan li i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#EEF3F0;color:var(--g)}
 .plan li i svg{width:15px;height:15px}
 .plan li em{font-style:normal;color:var(--o);font-weight:600}
 .plan .pill{margin-top:auto;justify-content:space-between;width:100%}
 .plan .pill.wh{background:#F3F6F4;color:var(--ink)}
-.plan.dk{background:#173A2A;color:#fff;box-shadow:0 40px 80px -40px rgba(14,38,27,.7)}
-.plan.dk .amt span,.plan.dk .pn{color:rgba(255,255,255,.7)}
-.plan.dk li i{background:rgba(255,255,255,.12);color:#fff}
-.plan.dk li em{color:#FFB08F}
-.plan.dk::after{content:"";position:absolute;right:22px;bottom:96px;width:120px;height:120px;background:url(img/orn-rose.png) center/contain no-repeat;opacity:.16;pointer-events:none}
+.plan.best{background:linear-gradient(180deg,#FFF4EE 0%,#fff 55%);box-shadow:0 0 0 2px var(--o),0 50px 90px -50px rgba(232,86,63,.55)}
+.plan.best .amt b{color:var(--o)}
+.plan.best li i{background:var(--o);color:#fff}
+.plan.best::after{content:"";position:absolute;right:26px;top:100px;width:84px;height:84px;background:url(img/orn-rose.png) center/contain no-repeat;opacity:.45;pointer-events:none}
 .phd{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.yr{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:rgba(255,255,255,.1)}
-.yr button{position:relative;z-index:1;height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:rgba(255,255,255,.75);font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;transition:color 200ms ease}
-.yr button[aria-pressed="true"]{color:var(--ink)}
-.yr button em{font-style:normal;color:var(--o)}
-.yr i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:#fff;transition:transform 320ms var(--ease)}
+.yr{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.yr button{position:relative;z-index:1;height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--mute);font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;transition:color 200ms ease}
+.yr button[aria-pressed="true"]{color:#fff}
+.yr button em{font-style:normal;color:var(--o);transition:color 200ms ease}
+.yr button[aria-pressed="true"] em{color:#FFD9C8}
+.yr i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--ink);transition:transform 320ms var(--ease)}
 .yr.y i{transform:translateX(100%)}
 #pAmt{display:inline-block;transition:opacity 180ms ease,transform 260ms var(--ease)}
 #pAmt.sw2{opacity:0;transform:translateY(10px)}
-.js .hp .plans{opacity:0;transform:translateY(18px);filter:blur(4px);transition:opacity 800ms var(--ease),transform 900ms var(--ease),filter 800ms var(--ease);transition-delay:440ms}
-.js .hp.in .plans{opacity:1;transform:none;filter:blur(0)}
-/* calculator */
-.calc{position:relative;isolation:isolate;margin:10px 10px 0;border-radius:var(--rad)}
-.calc::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,#fff 0%,rgba(64,160,110,.1) 30%,rgba(242,138,91,.1) 75%,#fff 100%)}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1080px;margin:12px auto 0}
+.tg>div{border-radius:var(--r2);background:rgba(255,255,255,.8);box-shadow:0 0 0 1px var(--line);padding:24px 24px 26px}
+.tg b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.tg p{margin-top:8px;color:var(--mute);font-size:16px;line-height:1.5}
 .cg{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;max-width:1080px;margin:0 auto}
 .cin,.cout{border-radius:var(--rad);padding:clamp(26px,3vw,42px)}
 .cin{background:#fff;box-shadow:0 0 0 1px var(--line);display:grid;gap:30px;align-content:start}
@@ -540,8 +594,8 @@ button:focus:not(:focus-visible){outline:none}
 .rg2>span{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
 .rg2 output{font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .rg2 input{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;--p:33%}
-.rg2 input::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--g) var(--p),#E3EBE6 var(--p))}
-.rg2 input::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--g) var(--p),#E3EBE6 var(--p))}
+.rg2 input::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--o) var(--p),#ECEFED var(--p))}
+.rg2 input::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--o) var(--p),#ECEFED var(--p))}
 .rg2 input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 7px var(--o) inset,0 6px 16px -6px rgba(232,86,63,.7);transition:transform 160ms var(--ease)}
 .rg2 input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:7px solid var(--o);box-sizing:border-box}
 .rg2 input:active::-webkit-slider-thumb{transform:scale(1.1)}
@@ -549,87 +603,117 @@ button:focus:not(:focus-visible){outline:none}
 .cin dl{display:grid;gap:10px;border-radius:var(--r2);background:#F4F7F5;padding:18px 20px}
 .cin dl div{display:flex;justify-content:space-between;gap:12px;font-size:17px}
 .cin dt{color:var(--mute)}.cin dd{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cout{position:relative;overflow:hidden;background:#173A2A;color:#fff;display:flex;flex-direction:column}
-.cout p{font-size:18px;color:rgba(255,255,255,.78);max-width:16em;line-height:1.4}
-.cout b{margin-top:auto;padding-top:40px;font-size:clamp(54px,6.4vw,96px);font-weight:600;letter-spacing:-.05em;line-height:.95;color:#FFC7A6;font-variant-numeric:tabular-nums;position:relative;z-index:1}
-.cout small{font-size:16px;color:rgba(255,255,255,.7);margin-top:8px;position:relative;z-index:1}
-.cout img{position:absolute;right:24px;top:24px;width:clamp(90px,9vw,130px);height:auto;opacity:.95}
-.cnote{text-align:center;color:var(--mute);font-size:15px;margin-top:20px}
-/* three facts */
-.tri{padding-top:clamp(40px,5vw,70px);padding-bottom:clamp(40px,5vw,70px)}
-.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1080px;margin:0 auto}
-.tg>div{border-radius:var(--r2);background:#F4F7F5;padding:26px 26px 28px}
-.tg b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em}
-.tg p{margin-top:8px;color:var(--mute);font-size:16.5px;line-height:1.5}
+.cout{position:relative;overflow:hidden;background:linear-gradient(160deg,#FFF3EC 0%,#FFE4D6 100%);display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(232,86,63,.18)}
+.cout p{font-size:18px;color:#5B4A40;max-width:15em;line-height:1.4}
+.cout b{margin-top:auto;padding-top:30px;font-size:clamp(54px,6.4vw,96px);font-weight:600;letter-spacing:-.05em;line-height:.95;color:var(--o);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.cout small{font-size:16px;color:#7A6458;margin-top:8px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.cout .pill{align-self:flex-start;margin-top:22px;position:relative;z-index:1}
+.cout img{position:absolute;right:22px;top:22px;width:clamp(90px,9vw,130px);height:auto}
 .fin .fsp{height:clamp(70px,9vw,130px)}
 @media (max-width:980px){
- .hp{padding:96px 16px 36px}
- .hp h1{font-size:clamp(36px,10vw,52px)}
- .hp .orn{display:none}
- .plans{grid-template-columns:1fr;margin-top:30px}
- .plans .dk{order:-1}
+ .hp{padding:92px 16px 32px}
+ .hp h1{font-size:clamp(34px,9.4vw,48px)}
+ .live{grid-template-columns:1fr;gap:10px;margin-top:30px}
+ .lc{padding:16px 14px 12px}
+ .lc ul{min-height:0;gap:5px}
+ .lc li{height:40px;padding:0 12px}.lc li b,.lc li em{font-size:14.5px}.lc li small{font-size:12px}
+ .lv ul{display:none}
+ .lv .lh{margin-bottom:0}.lv .lt{margin-top:4px}
+ .ldiff{flex-direction:column;align-items:center;gap:4px;margin-top:4px}
+ .gg{grid-template-columns:1fr}
+ .fes{grid-template-columns:1fr 1fr;gap:8px}
+ .fe{padding:16px 14px}.fei{width:38px;height:38px}.fei svg{width:19px;height:19px}
+ .fe b{font-size:16px;margin-top:12px}.fe p{font-size:13.5px}
+ .gph{order:-1}.gph .ph{width:min(230px,62vw)}
+ .tw{margin:0 -4px}.tw table{font-size:14.5px;min-width:0}.tw th,.tw td{padding:13px 8px}
+ .tw th:nth-child(3),.tw td:nth-child(3){display:none}.tw tbody th{font-size:14px;width:40%}.tw thead th{font-size:13.5px}.tw thead th.w .ni{display:none}
+ .plans{grid-template-columns:1fr}
+ .plans .best{order:-1}
  .plan{padding:24px 20px}
  .plan .amt b{font-size:72px}
  .plan ul{margin:20px 0 26px;gap:12px}.plan li{font-size:16px}
+ .plan .pill{width:auto;align-self:flex-start}
  .cg{grid-template-columns:1fr}
- .cout{min-height:240px}.cout img{top:auto;bottom:20px;width:96px}.cout p{max-width:none}
+ .cout{min-height:260px}.cout img{width:86px}
  .tg{grid-template-columns:1fr}
- .tg>div{padding:22px 20px}
+ .tg>div{padding:20px}
 }
 </style></head><body><header class="nav"><a class="logo" href="next.html" aria-label="Вільно"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span><span>Вільно</span></a>
 <nav><a href="next.html#how">Як це працює</a><a href="pricing.html" aria-current="page">Ціна</a><a href="guide.html">Урок за 2 хвилини</a></nav><a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button type="button" class="bgr" id="bgr" aria-label="Меню" aria-expanded="false" aria-controls="mnu"><i></i><i></i></button></header>
-<div class="mnu" id="mnu" aria-hidden="true"><nav><a href="next.html">Головна</a><a href="next.html#how">Як це працює</a><a href="pricing.html">Ціна</a><a href="guide.html">Урок за 2 хвилини</a></nav>
- <div class="mnb"><a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати безкоштовно</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="pill gl" href="https://app.vilno.pro/#free"><span>Подивитися демо</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p>Один будиночок — безкоштовно назавжди</p></div><img src="img/el-pines.webp" alt="" width="546" height="453" loading="lazy"></div>
+<div class="mnu" id="mnu" aria-hidden="true"><nav><a href="next.html"><span>Головна</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a href="next.html#how"><span>Як це працює</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a href="pricing.html"><span>Ціна</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a href="guide.html"><span>Урок за 2 хвилини</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><a href="#faq"><span>Питання про оплату</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></nav>
+ <div class="mnb"><a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати безкоштовно</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="pill gl" href="https://app.vilno.pro/#free"><span>Подивитися демо</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p>Один будиночок — безкоштовно назавжди</p></div><img class="mart" src="img/st-band2.webp" alt="" width="2200" height="420" loading="lazy"></div>
 <main>
 <section class="hero hp" id="hero">
- <div class="hbg"></div><i class="orn a" aria-hidden="true"></i><i class="orn b" aria-hidden="true"></i>
- <h1><span class="lu"><span>Один будиночок — безкоштовно.</span></span><span class="lu" style="--d:120ms"><span><span class="ac">Уся база — 499 ₴.</span></span></span></h1>
- <p class="lead">14 днів повного доступу без картки. Без комісії з броней — гості платять напряму вам.</p>
+ <div class="hbg"></div>
+ <h1><span class="lu"><span>Booking бере 15% з кожної броні.</span></span><span class="lu" style="--d:120ms"><span><span class="ac">Вільно — 499 ₴ за все.</span></span></span></h1>
+ <p class="lead">Безліміт будиночків, своя сторінка бронювання й пропозиції в месенджери. Гості платять напряму вам — без жодної комісії.</p>
+ <div class="cta"><a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати 14 днів безкоштовно</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="pill wh" href="#calc"><span>Порахувати свою економію</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+ <p class="micro">Без картки. Один будиночок — безкоштовно назавжди.</p>
+ <div class="live" id="live" aria-label="Приклад: шість броней за місяць через Booking і через Вільно">
+  <div class="lc lb"><div class="lh"><b>Через Booking</b><span>комісія ≈15%</span></div><ul><li><span><b>Біля озера</b><small>2 ночі</small></span><em>−840 ₴</em></li><li><span><b>Великий</b><small>3 ночі</small></span><em>−1 755 ₴</em></li><li><span><b>Для двох</b><small>2 ночі</small></span><em>−570 ₴</em></li><li><span><b>З чаном</b><small>1 ніч</small></span><em>−480 ₴</em></li><li><span><b>Біля озера</b><small>3 ночі</small></span><em>−1 260 ₴</em></li><li><span><b>Великий</b><small>2 ночі</small></span><em>−1 170 ₴</em></li></ul><div class="lt"><span>Віддали за місяць</span><b id="lvB">0 ₴</b></div></div>
+  <div class="lc lv"><div class="lh"><span class="ni"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span></span><b>Через Вільно</b><span>фіксовано</span></div><ul><li><span><b>Біля озера</b><small>2 ночі</small></span><em class="z">0 ₴</em></li><li><span><b>Великий</b><small>3 ночі</small></span><em class="z">0 ₴</em></li><li><span><b>Для двох</b><small>2 ночі</small></span><em class="z">0 ₴</em></li><li><span><b>З чаном</b><small>1 ніч</small></span><em class="z">0 ₴</em></li><li><span><b>Біля озера</b><small>3 ночі</small></span><em class="z">0 ₴</em></li><li><span><b>Великий</b><small>2 ночі</small></span><em class="z">0 ₴</em></li></ul><div class="lt"><span>Підписка за місяць</span><b>499 ₴</b></div></div>
+  <div class="ldiff"><span>Залишилось у вас</span><b id="lvD">0 ₴</b></div>
+ </div>
+</section>
+
+<section class="sec gets">
+ <div class="sh"><h2 data-split>Що ви отримуєте <span class="ac">за 499 ₴</span></h2><p class="rv" style="--d:120ms">Усе, щоб гості бронювали напряму. Без доплат за кожен будиночок.</p></div>
+ <div class="gg"><div class="fes"><div class="fe rv" style="--d:0ms"><span class="fei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 15.5c-2 0-3.5-1.6-3.5-3.5s1.5-3.5 3.5-3.5c3.5 0 5.5 7 9 7 2 0 3.5-1.6 3.5-3.5s-1.5-3.5-3.5-3.5c-3.5 0-5.5 7-9 7z"/></svg></span><b>Безліміт будиночків</b><p>Будиночки, чани, бані — додавайте скільки є. Ціна не росте.</p></div><div class="fe rv" style="--d:60ms"><span class="fei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="3.5"/><path d="M3.5 8.5h17"/><path d="M8 13h8M8 16.5h5"/></svg></span><b>Своя сторінка бронювання</b><p>Ставте посилання в Instagram, Telegram чи рекламу. Гість бачить дати й ціни й бронює сам.</p></div><div class="fe rv" style="--d:120ms"><span class="fei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5L10 14"/><path d="M20.5 3.5l-6.5 17-4-6.5-6.5-4z"/></svg></span><b>Пропозиції в месенджери</b><p>Фото, ціни й вільні дати одним повідомленням у Viber, Telegram чи WhatsApp.</p></div><div class="fe rv" style="--d:180ms"><span class="fei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8.5h6M9 12h6"/></svg></span><b>Рахунки з таймером</b><p>Реквізити підставляються самі. Не оплатили вчасно — дати звільняються.</p></div><div class="fe rv" style="--d:240ms"><span class="fei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><b>Календар і записи</b><p>Усі броні на одному екрані. Накладок немає.</p></div><div class="fe rv" style="--d:300ms"><span class="fei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12.5" rx="4"/><circle cx="12" cy="12.25" r="2.6"/></svg></span><b>Гроші й витрати</b><p>Отримано, очікується й зайнятість за місяць.</p></div></div>
+  <div class="gph rv"><img class="gst" src="img/st-o1.webp" alt="" width="932" height="787" loading="lazy"><div class="ph "><div class="scr" style="left:6.155%;top:2.682%;width:87.865%;height:94.585%"><img class="sc on" data-k="pagepv" src="img/scr-pagepv.webp" alt="Сторінка бронювання для гостей" width="683" height="1513" loading="lazy"><span class="tap" aria-hidden="true"></span></div><img class="fr" src="img/frame.webp" alt="" width="486" height="1000" loading="lazy"></div><p>Ваша сторінка бронювання</p></div></div>
+</section>
+
+<section class="sec cmp">
+ <div class="sh"><h2 data-split>Порівняйте <span class="ac">чесно</span></h2><p class="rv" style="--d:120ms">Скільки коштує бронь, яка прийшла до вас напряму.</p></div>
+ <div class="tw rv"><table>
+  <thead><tr><th></th><th scope="col">Booking</th><th scope="col">Airbnb</th><th scope="col" class="w"><span class="ni"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span></span>Вільно</th></tr></thead>
+  <tbody><tr><th scope="row">Комісія з кожної броні</th><td>≈15%</td><td>15,5%</td><td class="w">0%</td></tr><tr><th scope="row">Щомісячна плата</th><td>0 ₴</td><td>0 ₴</td><td class="w">499 ₴</td></tr><tr><th scope="row">Гроші від гостя</th><td>через платформу</td><td>через платформу</td><td class="w">напряму вам</td></tr><tr><th scope="row">Своя сторінка бронювання</th><td><i class="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></td><td><i class="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i></td><td class="w"><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></td></tr><tr><th scope="row">Будиночків у тарифі</th><td>кожен окремо</td><td>кожен окремо</td><td class="w">без ліміту</td></tr></tbody></table></div>
+ <p class="cnote rv">Середня комісія Booking — близько 15%, від 10 до 25% залежно від країни й типу житла. Airbnb з жовтня 2025 року бере з господаря 15,5%. Booking і Airbnb приводять нових гостей. Вільно — для тих, хто пише вам напряму.</p>
+</section>
+
+<section class="sec plansec" id="plans">
+ <div class="sh"><h2 data-split>Один тариф. <span class="ac">Без комісії.</span></h2></div>
  <div class="plans">
-  <article class="plan">
+  <article class="plan rv">
    <h3>Один будиночок</h3>
    <div class="amt"><b>0</b><span>₴ назавжди</span></div>
    <p class="pn">Вистачить, щоб вести один будиночок</p>
    <ul><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Усі можливості для одного будиночка</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Календар, пропозиції й рахунки</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Без строку й без картки</span></li></ul>
    <a class="pill wh" href="https://app.vilno.pro/#welcome"><span>Почати безкоштовно</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </article>
-  <article class="plan dk">
+  <article class="plan best rv" style="--d:80ms">
    <div class="phd"><h3>Уся база</h3><div class="yr" role="group" aria-label="Період оплати"><button type="button" data-yr="0" aria-pressed="true">Щомісяця</button><button type="button" data-yr="1" aria-pressed="false">За рік <em>−17%</em></button><i aria-hidden="true"></i></div></div>
    <div class="amt"><b id="pAmt">499</b><span>₴ / міс</span></div>
    <p class="pn" id="pNote">Щомісяця · скасувати можна будь-коли</p>
-   <ul><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Будь-яка кількість будиночків, чанів і бань</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Усі можливості застосунку</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>14 днів безкоштовно, без картки</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Оплата карткою без вас — <em>скоро</em></span></li></ul>
+   <ul><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Будь-яка кількість будиночків, чанів і бань</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Своя сторінка бронювання</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Усі можливості застосунку</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>14 днів безкоштовно, без картки</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Оплата карткою без вас — <em>скоро</em></span></li></ul>
    <a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати 14 днів безкоштовно</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </article>
+ </div>
+ <div class="tg">
+  <div class="rv"><b>Один будиночок — безкоштовно</b><p>Назавжди. Календар і рахунки для одного будиночка.</p></div>
+  <div class="rv" style="--d:80ms"><b>14 днів повного доступу</b><p>Додайте всі будиночки й спробуйте все. Картка не потрібна.</p></div>
+  <div class="rv" style="--d:160ms"><b>Скасувати можна будь-коли</b><p>Вимкнули автопродовження — наступного списання немає.</p></div>
  </div>
 </section>
 
 <section class="sec calc" id="calc">
- <div class="sh"><h2 data-split>Скільки <span class="ac">забирає</span> Booking</h2><p class="rv" style="--d:120ms">Посуньте повзунки. Комісія Booking — близько 15% з кожної броні.</p></div>
+ <div class="sh"><h2 data-split>Скільки <span class="ac">залишиться у вас</span></h2><p class="rv" style="--d:120ms">Посуньте повзунки: скільки ночей на місяць бронюють через Booking і за якою ціною.</p></div>
  <div class="cg rv">
   <div class="cin">
    <label class="rg2"><span>Ночей через Booking за місяць <output id="oN">30</output></span><input type="range" id="rN" min="0" max="90" step="1" value="30"></label>
    <label class="rg2"><span>Середня ціна за ніч <output id="oP">2 800 ₴</output></span><input type="range" id="rP" min="800" max="8000" step="100" value="2800"></label>
    <dl><div><dt>Комісія Booking (~15%)</dt><dd id="oC">12 600 ₴</dd></div><div><dt>Вільно на місяць</dt><dd>499 ₴</dd></div></dl>
   </div>
-  <div class="cout"><p>Залишиться у вас, якщо ці гості бронюють напряму</p><b id="oS">12 101 ₴</b><small>на місяць</small>
-   <img src="img/el-cabin.webp" alt="" width="600" height="483" loading="lazy"></div>
+  <div class="cout"><p>Залишиться у вас за місяць, якщо ці гості бронюють напряму</p><b id="oS">12 101 ₴</b><small id="oY">або 145 212 ₴ за рік</small>
+   <img src="img/el-cabin.webp" alt="" width="600" height="483" loading="lazy"><a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати безкоштовно</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
  </div>
  <p class="cnote rv">Орієнтовний розрахунок. Точна комісія Booking залежить від вашого договору.</p>
 </section>
 
-<section class="sec tri">
- <div class="tg">
-  <div class="rv"><b>Один будиночок — безкоштовно</b><p>Назавжди. Календар і рахунки для одного будиночка без оплати.</p></div>
-  <div class="rv" style="--d:80ms"><b>14 днів повного доступу</b><p>Додайте всі будиночки й спробуйте все. Картка не потрібна.</p></div>
-  <div class="rv" style="--d:160ms"><b>Скасувати можна будь-коли</b><p>Вимкнули автопродовження — наступного списання немає.</p></div>
- </div>
-</section>
-
-<section class="fq3"><img class="fqs" src="img/orn-rose.png" alt="" width="228" height="228" loading="lazy"><div class="sh"><h2 data-split>Питання <span class="ac">про оплату</span></h2><p class="rv" style="--d:120ms">Не знайшли відповідь? <a href="guide.html" class="ul">Урок за 2 хвилини</a> — там усе на прикладі.</p></div><div class="faq rv"><details><summary>Коли спишуть перший платіж?<i aria-hidden="true"></i></summary><p>Після 14 днів пробного періоду — і лише якщо ви оберете підписку. З одним будиночком можна лишитися на безкоштовному тарифі.</p></details><details><summary>Чи є комісія з броней?<i aria-hidden="true"></i></summary><p>Ні. Гості платять напряму вам, а ви платите лише фіксовану підписку.</p></details><details><summary>Чи можна повернути гроші за підписку?<i aria-hidden="true"></i></summary><p>Перші 14 днів безкоштовні, щоб ви не платили наосліп. Оплачений місяць чи рік діє до кінця, і кошти за нього не повертаються. Автопродовження можна вимкнути будь-коли. Якщо гроші списалися помилково чи двічі — напишіть нам, ми все повернемо.</p></details><details><summary>Що буде з даними, якщо я зупинюся?<i aria-hidden="true"></i></summary><p>Записи можна переглядати, а після скасування дані зберігаються 90 днів, щоб ви могли повернутися.</p></details></div><img class="fqband" src="img/st-band.webp" alt="" width="2200" height="370" loading="lazy"></section>
+<section class="fq3" id="faq"><img class="fqs" src="img/orn-rose.png" alt="" width="228" height="228" loading="lazy"><div class="sh"><h2 data-split>Питання <span class="ac">про оплату</span></h2><p class="rv" style="--d:120ms">Не знайшли відповідь? <a href="guide.html" class="ul">Урок за 2 хвилини</a> — там усе на прикладі.</p></div><div class="faq rv"><details><summary>Коли спишуть перший платіж?<i aria-hidden="true"></i></summary><p>Після 14 днів пробного періоду — і лише якщо ви оберете підписку. З одним будиночком можна лишитися на безкоштовному тарифі.</p></details><details><summary>Чи є комісія з броней?<i aria-hidden="true"></i></summary><p>Ні. Гості платять напряму вам, а ви платите лише фіксовану підписку.</p></details><details><summary>Мені відмовитися від Booking?<i aria-hidden="true"></i></summary><p>Не обов’язково. Booking приводить нових гостей. Вільно — для тих, хто пише вам напряму, повертається вдруге чи бронює з вашого Instagram. З цих броней комісії немає.</p></details><details><summary>Чи можна повернути гроші за підписку?<i aria-hidden="true"></i></summary><p>Перші 14 днів безкоштовні, щоб ви не платили наосліп. Оплачений місяць чи рік діє до кінця, і кошти за нього не повертаються. Автопродовження можна вимкнути будь-коли. Якщо гроші списалися помилково чи двічі — напишіть нам, ми все повернемо.</p></details><details><summary>Що буде з даними, якщо я зупинюся?<i aria-hidden="true"></i></summary><p>Записи можна переглядати, а після скасування дані зберігаються 90 днів, щоб ви могли повернутися.</p></details></div><img class="fqband" src="img/st-band2.webp" alt="" width="2200" height="420" loading="lazy"></section>
 
 <section class="card fin">
  <img class="fab" src="img/fin2.webp" alt="" width="2560" height="1440" loading="lazy">
- <h2 data-split>Почніть <span class="ac">з одного</span> будиночка</h2><p class="rv" style="--d:150ms">Безкоштовно і без картки. Додасте решту, коли побачите, що працює.</p>
+ <h2 data-split>Наступна бронь — <span class="ac">без комісії</span></h2><p class="rv" style="--d:150ms">Додайте будиночки й надішліть гостю посилання вже сьогодні. 14 днів безкоштовно, без картки.</p>
  <div class="cta rv" style="--d:220ms"><a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати безкоштовно</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="pill gh" href="guide.html"><span>Урок за 2 хвилини</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
  <div class="fsp"></div>
 </section>
@@ -653,15 +737,26 @@ document.querySelectorAll('.rv,[data-split],.fqs').forEach(e=>{if(!e.closest('#h
 const w=document.getElementById('word');if(w)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){w.classList.add('in');o.disconnect()}}),{rootMargin:'0px 0px 20% 0px'}).observe(w);
 requestAnimationFrame(()=>{const h=document.getElementById('hero');h.classList.add('in');h.querySelectorAll('.lu').forEach(e=>e.classList.add('in'))});
 const fmt=n=>Math.round(n).toLocaleString('uk-UA').replace(/ /g,' ');
+const count=(el,from,to,ms)=>{if(R){el.textContent=fmt(to)+' ₴';return}const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e)+' ₴';if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+/* live comparison: bookings arrive one by one, the commission adds up */
+(()=>{const live=document.getElementById('live');if(!live)return;
+ const B=[...live.querySelectorAll('.lb li')],V=[...live.querySelectorAll('.lv li')],lvB=document.getElementById('lvB'),lvD=document.getElementById('lvD');
+ const fee=B.map(li=>+li.querySelector('em').textContent.replace(/[^0-9]/g,''));
+ let k=0,sum=0,timer=null,vis=false;
+ const reset=()=>{B.concat(V).forEach(li=>li.classList.remove('on'));k=0;sum=0;lvB.textContent='0 ₴';lvD.textContent='0 ₴'};
+ const step=()=>{if(!vis)return;if(k>=B.length){timer=setTimeout(()=>{reset();timer=setTimeout(step,700)},4200);return}
+  B[k].classList.add('on');V[k].classList.add('on');const prev=sum;sum+=fee[k];count(lvB,prev,sum,520);count(lvD,Math.max(0,prev-499),Math.max(0,sum-499),520);k++;timer=setTimeout(step,900)};
+ if(R){B.concat(V).forEach(li=>li.classList.add('on'));sum=fee.reduce((a,b)=>a+b,0);lvB.textContent=fmt(sum)+' ₴';lvD.textContent=fmt(sum-499)+' ₴';return}
+ reset();new IntersectionObserver(es=>{vis=es[0].isIntersecting;clearTimeout(timer);if(vis)timer=setTimeout(step,k?400:1300)},{threshold:.35}).observe(live)})();
 /* month / year */
 const yr=document.querySelector('.yr'),amt=document.getElementById('pAmt'),note=document.getElementById('pNote');
 yr.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const y=b.dataset.yr==='1';if(yr.classList.contains('y')===y)return;
  yr.classList.toggle('y',y);yr.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  amt.classList.add('sw2');setTimeout(()=>{amt.textContent=y?'416':'499';note.textContent=y?'4 990 ₴ раз на рік · 2 місяці в подарунок':'Щомісяця · скасувати можна будь-коли';amt.classList.remove('sw2')},R?0:180)}));
 /* calculator */
-const rN=document.getElementById('rN'),rP=document.getElementById('rP'),oN=document.getElementById('oN'),oP=document.getElementById('oP'),oC=document.getElementById('oC'),oS=document.getElementById('oS');
+const rN=document.getElementById('rN'),rP=document.getElementById('rP'),oN=document.getElementById('oN'),oP=document.getElementById('oP'),oC=document.getElementById('oC'),oS=document.getElementById('oS'),oY=document.getElementById('oY');
 let shown=null,raf=0;
-const tween=to=>{if(R||shown===null){shown=to;oS.textContent=fmt(to)+' ₴';return}cancelAnimationFrame(raf);const from=shown,t0=performance.now();
+const tween=to=>{oY.textContent='або '+fmt(to*12)+' ₴ за рік';if(R||shown===null){shown=to;oS.textContent=fmt(to)+' ₴';return}cancelAnimationFrame(raf);const from=shown,t0=performance.now();
  const st=t=>{const k=Math.min(1,(t-t0)/380),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;oS.textContent=fmt(shown)+' ₴';if(k<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)};
 const fill=i=>i.style.setProperty('--p',((i.value-i.min)/(i.max-i.min)*100)+'%');
 const calc=()=>{const n=+rN.value,p=+rP.value,c=n*p*0.15;oN.textContent=n;oP.textContent=fmt(p)+' ₴';oC.textContent=fmt(c)+' ₴';fill(rN);fill(rP);tween(Math.max(0,c-499))};

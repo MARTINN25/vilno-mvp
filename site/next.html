@@ -5,21 +5,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--ink:#14201A;--mute:#5B6660;--line:rgba(20,32,26,.1);--g:#1D5B3F;--g2:#2A7553;--deep:#0E261B;--o:#E8563F;--o2:#D2432D;--peach:#FFD3AE;--sun:#F5A26C;--mint:#DCEEE3;--paper:#F5F8F5;
---ease:cubic-bezier(.23,1,.32,1);--pad:clamp(10px,1.1vw,16px);--in:clamp(22px,5vw,88px);--rad:clamp(24px,2.2vw,34px);--sec:clamp(96px,11vw,180px)}
+:root{--ink:#13201A;--mute:#5A665F;--line:rgba(19,32,26,.1);--g:#1D5B3F;--g2:#2A7553;--deep:#0E261B;--o:#E8563F;--o2:#D2432D;--sun:#F28A5B;
+--oT:rgba(242,138,91,.2);--gT:rgba(64,160,110,.16);--ease:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1);--pad:clamp(10px,1.1vw,16px);--in:clamp(22px,5vw,88px);--rad:clamp(24px,2.2vw,34px);--sec:clamp(100px,11vw,180px)}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{font:17px/1.55 Onest,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-img,video{display:block;max-width:100%}img{height:auto}a{color:inherit;text-decoration:none}
+body{font:17px/1.55 Onest,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"ss01","cv01"}
+img,video{display:block;max-width:100%}img{height:auto}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 h1,h2,h3{font-weight:500;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}p{text-wrap:pretty}
 h2{font-size:clamp(40px,5vw,80px)}
 .ac{color:var(--g)}
-.wrap{width:min(1260px,100%);margin-inline:auto}
 .sec{padding:var(--sec) var(--in)}
-.sh{text-align:center;max-width:880px;margin:0 auto clamp(48px,6vw,90px)}
+.sh{text-align:center;max-width:900px;margin:0 auto clamp(48px,6vw,90px)}
 .sh p{font-size:clamp(17px,1.35vw,20px);color:var(--mute);margin-top:22px}
 .card{position:relative;margin:0 var(--pad);border-radius:var(--rad);overflow:hidden;overflow:clip;isolation:isolate}
+.nz::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(img/noise.png);opacity:.7;border-radius:inherit}
+
+/* logo */
+.lg{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--g);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -8px rgba(14,38,27,.6)}
+.lg svg{width:60%;height:60%}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:21px;letter-spacing:-.025em}
 
 /* buttons */
 .pill{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 9px 0 26px;border-radius:999px;font-weight:600;font-size:16.5px;letter-spacing:-.01em;background:var(--o);color:#fff;white-space:nowrap;transition:transform 160ms var(--ease),background-color 200ms ease}
@@ -29,69 +34,80 @@ h2{font-size:clamp(40px,5vw,80px)}
 .pill.dk{background:var(--ink);color:#fff}.pill.dk .ar{background:rgba(255,255,255,.14)}
 .pill.sm{height:44px;padding:0 6px 0 18px;font-size:15px;gap:8px}.pill.sm .ar{width:32px;height:32px;padding:8px}
 @media (hover:hover) and (pointer:fine){.pill:hover{background:var(--o2)}.pill.w:hover{background:#fff}.pill.dk:hover{background:#000}.pill:hover .ar{transform:translateX(3px)}}
-.pill:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgba(232,86,63,.55);outline-offset:3px}
+.pill:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid rgba(232,86,63,.55);outline-offset:3px}
 .tlink{font-weight:600;font-size:16.5px;border-bottom:1.5px solid currentColor;padding-bottom:2px;opacity:.85;transition:opacity 200ms ease}
 @media (hover:hover){.tlink:hover{opacity:1}}
 
-/* floating app windows */
-.win{position:absolute;z-index:3;background:rgba(255,255,255,.97);color:var(--ink);border-radius:20px;padding:12px 14px;box-shadow:0 30px 60px -28px rgba(20,32,26,.45),0 0 0 1px rgba(20,32,26,.05)}
-.nr{display:flex;align-items:center;gap:11px}
-.nr img,.nr .ti{flex:none;width:38px;height:38px;border-radius:50%;object-fit:cover}
-.nr .ti{border-radius:11px;overflow:hidden;background:var(--g);display:grid}.nr .ti svg{width:100%;height:100%}
-.nr b{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
-.nr span{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
-.nr em{margin-left:8px;font-style:normal;font-weight:600;font-size:14px;color:var(--g);white-space:nowrap}
-.win.big small{display:block;font-size:12.5px;color:var(--mute)}.win.big strong{display:block;font-size:26px;font-weight:600;letter-spacing:-.03em}
-.js .win{opacity:0;transform:translateY(16px) scale(.96);filter:blur(8px);transition:opacity 700ms var(--ease),transform 900ms var(--ease),filter 700ms var(--ease);transition-delay:var(--d)}
-.js .in .win,.js .win.in{opacity:1;transform:none;filter:blur(0)}
+/* phone: real frame over live screens */
+.ph{position:relative;aspect-ratio:486/1000;filter:drop-shadow(0 50px 50px rgba(19,32,26,.22))}
+.ph .fr{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.ph .scr{position:absolute;z-index:1;overflow:hidden;border-radius:12% / 5.6%;background:#fff}
+.ph .sc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(8%);transition:opacity 500ms var(--ease),transform 700ms var(--ease)}
+.ph .sc.on{opacity:1;transform:none}.ph .sc.out{opacity:0;transform:translateX(-8%)}
+
+/* notifications */
+.nt{display:flex;align-items:center;gap:11px;padding:11px 16px 11px 11px;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 26px 50px -26px rgba(19,32,26,.45),0 0 0 1px rgba(19,32,26,.06)}
+.nt img,.nt .ni{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover}
+.ni{display:grid}.ni .lg{width:100%;height:100%;border-radius:11px}
+.nt b{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.nt span{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
+.nt em{margin-left:10px;font-style:normal;font-weight:600;font-size:14px;color:var(--g);white-space:nowrap}
+/* iOS banner inside the phone */
+.bns{position:absolute;left:3.5%;right:3.5%;top:6.4%;z-index:2;height:15%}
+.bn{position:absolute;inset:0 0 auto 0;display:flex;align-items:center;gap:3.5cqw;padding:3cqw 4cqw 3cqw 3cqw;border-radius:6.5cqw;background:rgba(246,247,246,.97);box-shadow:0 10px 24px -14px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05);opacity:0;transform:translateY(-30%) scale(.96);transition:opacity 420ms var(--ease),transform 560ms var(--ease)}
+.bn.on{opacity:1;transform:none}.bn.out{opacity:0;transform:translateY(-18%) scale(.98);transition-duration:260ms}
+.bn .ni{width:10.5cqw;height:10.5cqw}.bn .ni .lg{border-radius:2.6cqw;box-shadow:none}
+.bn div{min-width:0;flex:1}.bn b{display:block;font-size:3.9cqw;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.bn span{display:block;font-size:3.5cqw;color:#5d6762;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bn small{align-self:flex-start;font-size:3.1cqw;color:#8a928e}
+.ph .scr{container-type:inline-size}
 
 /* nav */
 .nav{position:absolute;inset:0 0 auto 0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:24px var(--in) 0}
-.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:21px;letter-spacing:-.02em}
-.logo svg{width:38px;height:38px;border-radius:11px;background:var(--g)}
 .nav nav{display:flex;gap:34px;font-weight:500;font-size:16px}
-.nav nav a{opacity:.8;transition:opacity 200ms ease}
+.nav nav a{opacity:.78;transition:opacity 200ms ease}
 @media (hover:hover){.nav nav a:hover{opacity:1}}
 .nav .pill{justify-self:end}
 
 /* hero */
-.hero{position:relative;min-height:100svh;padding:clamp(130px,15vh,170px) var(--in) clamp(40px,6vh,70px);text-align:center;isolation:isolate;overflow:hidden;overflow:clip}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(55% 55% at 12% 8%,rgba(255,206,165,.85),rgba(255,206,165,0) 70%),radial-gradient(50% 55% at 88% 6%,rgba(206,232,215,.95),rgba(206,232,215,0) 70%),radial-gradient(70% 45% at 50% 30%,rgba(255,240,226,.9),rgba(255,240,226,0) 75%),linear-gradient(180deg,#FFF6EE 0%,#FBFCFA 62%,#fff 100%)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:url(img/noise.png);opacity:.8;pointer-events:none}
-.hero h1{font-size:clamp(46px,6.4vw,104px);max-width:12em;margin:0 auto}
-.hero .lead{font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:#3E4A44;max-width:32em;margin:28px auto 0}
-.chipf{display:inline-flex;align-items:center;gap:6px;padding:2px 12px 3px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line),0 6px 14px -8px rgba(20,32,26,.35);font-weight:600;color:var(--g)}
-.chipf::before{content:"";width:6px;height:6px;border-radius:50%;background:#4CB27F}
+.hero{position:relative;padding:clamp(130px,15vh,170px) var(--in) clamp(30px,5vh,60px);text-align:center;isolation:isolate;overflow:hidden;overflow:clip}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(50% 55% at 10% 4%,rgba(242,138,91,.28),rgba(242,138,91,0) 70%),radial-gradient(48% 55% at 92% 2%,rgba(64,160,110,.24),rgba(64,160,110,0) 70%),radial-gradient(60% 40% at 50% 40%,rgba(242,138,91,.08),rgba(242,138,91,0) 75%),#fff}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:url(img/noise.png);opacity:.6;pointer-events:none;-webkit-mask:linear-gradient(180deg,#000 40%,transparent);mask:linear-gradient(180deg,#000 40%,transparent)}
+.hero h1{font-size:clamp(48px,6.6vw,108px);max-width:12em;margin:0 auto}
+.hero .lead{font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:#3C4842;max-width:31em;margin:28px auto 0}
+.hero .lead strong{font-weight:600;color:var(--g)}
 .hero .cta{display:flex;justify-content:center;align-items:center;gap:26px;flex-wrap:wrap;margin-top:38px}
-.duoh{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);max-width:1180px;margin:clamp(56px,7vh,80px) auto 0}
-.hc{position:relative;aspect-ratio:1/1;border-radius:var(--rad);overflow:hidden;isolation:isolate;background:#E9EFEA}
-.hc video,.hc>img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% 40%}
-.hc.dev{background:radial-gradient(70% 60% at 30% 20%,rgba(255,211,174,.9),rgba(255,211,174,0) 70%),radial-gradient(70% 70% at 85% 80%,rgba(190,225,204,.95),rgba(190,225,204,0) 70%),#F4F1EA}
-.hc.dev>img.d{position:absolute;left:50%;top:13%;width:52%;translate:-50% 0;filter:drop-shadow(0 40px 40px rgba(20,32,26,.25))}
-.hc .w1{left:6%;top:18%}.hc .w2{right:5%;top:52%}
-.js .duoh .hc{opacity:0;transform:translateY(40px);transition:opacity 900ms var(--ease),transform 1100ms var(--ease)}
-.js .duoh.in .hc{opacity:1;transform:none}.js .duoh.in .hc+.hc{transition-delay:120ms}
+.duoh{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);max-width:1200px;margin:clamp(56px,7vh,84px) auto 0}
+.hc{position:relative;aspect-ratio:1/1.02;border-radius:var(--rad);overflow:hidden;isolation:isolate}
+.hc.vid{background:#1b2a22}
+.hc.vid img,.hc.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.hc.vid video{opacity:0;transition:opacity 800ms ease}
+.hc.dev{background:radial-gradient(70% 60% at 20% 15%,rgba(242,138,91,.32),rgba(242,138,91,0) 70%),radial-gradient(70% 70% at 90% 90%,rgba(64,160,110,.3),rgba(64,160,110,0) 70%),#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.hc.dev .ph{position:absolute;left:50%;top:9%;width:50%;translate:-50% 0}
+.js .duoh .hc{opacity:0;transform:translateY(46px);transition:opacity 1000ms var(--ease),transform 1200ms var(--ease)}
+.js .duoh.in .hc{opacity:1;transform:none}.js .duoh.in .hc+.hc{transition-delay:140ms}
 
 /* problem: pinned story */
 .prob{position:relative;isolation:isolate}
-.prob::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#EEF5F0 12%,#F8EBDD 45%,#FBE2CC 62%,#EEF5F0 88%,rgba(255,255,255,0) 100%)}
+.prob::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#fff 0%,rgba(64,160,110,.1) 16%,rgba(242,138,91,.1) 50%,rgba(64,160,110,.07) 74%,#fff 100%)}
 .pin{height:280svh}
 .pin-in{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 var(--in);overflow:hidden}
-.prob h2{text-align:center;position:relative;z-index:4}
-.prob .sub{font-size:clamp(17px,1.35vw,20px);color:var(--mute);margin-top:18px;text-align:center;position:relative;z-index:4}
-.pst{position:relative;width:min(1100px,100%);height:min(58svh,520px);margin-top:clamp(28px,4vh,48px)}
-.phw{position:absolute;left:50%;top:0;translate:-50% 0;height:100%;aspect-ratio:4/5}.pst .ph{position:absolute;inset:0;border-radius:28px;overflow:hidden;box-shadow:0 50px 90px -50px rgba(60,40,25,.55)}
-.pst .ph img{width:100%;height:100%;object-fit:cover}
-.cnt{position:absolute;right:-16px;top:-16px;z-index:3;height:44px;padding:0 16px;font-size:16px!important;white-space:nowrap;border-radius:999px;background:var(--o);color:#fff;font-weight:700;font-size:18px;display:grid;place-items:center;box-shadow:0 12px 24px -10px rgba(232,86,63,.8),0 0 0 4px #fff}
+.prob h2,.prob .sub{text-align:center;position:relative;z-index:4}
+.prob .sub{font-size:clamp(17px,1.35vw,20px);color:var(--mute);margin-top:18px}
+.pst{position:relative;width:min(1100px,100%);height:min(56svh,520px);margin-top:clamp(28px,4vh,48px)}
+.phw{position:absolute;left:50%;top:0;translate:-50% 0;height:100%;aspect-ratio:4/5}
+.pst .pho{position:absolute;inset:0;border-radius:28px;overflow:hidden;box-shadow:0 50px 90px -50px rgba(60,40,25,.5)}
+.pst .pho img{width:100%;height:100%;object-fit:cover}
+.cnt{position:absolute;right:-16px;top:-16px;z-index:3;height:44px;padding:0 16px;border-radius:999px;background:var(--o);color:#fff;font-weight:700;font-size:16px;display:grid;place-items:center;white-space:nowrap;box-shadow:0 12px 24px -10px rgba(232,86,63,.8),0 0 0 4px #fff;font-variant-numeric:tabular-nums}
 .msg{position:absolute;z-index:2}
-.mi{display:flex;align-items:flex-start;gap:11px;padding:11px 18px 13px 11px;max-width:300px;border-radius:22px;background:rgba(255,255,255,.97);box-shadow:0 24px 50px -28px rgba(40,30,20,.5),0 0 0 1px rgba(20,32,26,.05)}
+.mi{display:flex;align-items:flex-start;gap:11px;padding:11px 18px 13px 11px;max-width:300px;border-radius:22px;background:#fff;box-shadow:0 24px 50px -28px rgba(40,30,20,.5),0 0 0 1px rgba(19,32,26,.05)}
 .mi img{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover}
 .mi small{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap}.mi small b{color:var(--ink);font-weight:600}
 .mi p{font-size:16px;font-weight:500;line-height:1.35;margin-top:2px}
 .m1{left:3%;top:4%}.m2{right:4%;top:0}.m3{left:9%;top:42%}.m4{right:1%;top:36%}.m5{left:0;top:80%}.m6{right:7%;top:76%}
 .stmt{max-width:980px;margin:clamp(30px,5vh,56px) auto 0;font-size:clamp(24px,2.6vw,40px);line-height:1.18;letter-spacing:-.03em;font-weight:500;text-align:center;position:relative;z-index:4}
 
-/* owner/guest */
+/* owner / guest */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);max-width:1400px;margin:0 auto}
 .dc{position:relative;border-radius:var(--rad);overflow:hidden;aspect-ratio:4/5.3;color:#fff;background:#0E1F17}
 .dc>img{position:absolute;left:0;right:0;top:-3%;width:100%;height:84%;object-fit:cover;object-position:50% 30%}
@@ -99,71 +115,70 @@ h2{font-size:clamp(40px,5vw,80px)}
 .dc>div{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3vw,44px)}
 .dc h3{text-align:center;font-size:clamp(20px,1.6vw,24px);letter-spacing:-.01em}
 .dc p{font-size:clamp(22px,2vw,30px);line-height:1.2;letter-spacing:-.025em;font-weight:500;max-width:16em;margin-bottom:24px}
+.js .dc{clip-path:inset(0 0 100% 0 round var(--rad));transition:clip-path 1200ms var(--eio)}
+.js .dc.up{clip-path:inset(100% 0 0 0 round var(--rad))}
+.js .dc.in{clip-path:inset(0 0 0 0 round var(--rad))}
+.js .dc>img{transform:scale(1.12);transition:transform 1600ms var(--ease)}.js .dc.in>img{transform:none}
+.js .dc>div>*{opacity:0;transform:translateY(16px);transition:opacity 700ms var(--ease) 700ms,transform 800ms var(--ease) 700ms}.js .dc.in>div>*{opacity:1;transform:none}
 
-/* how: sticky phone */
-.how .hg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,110px);max-width:1200px;margin:0 auto}
+/* how: sticky phone + step notes */
+.how{position:relative;isolation:isolate}
+.how::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(40% 30% at 80% 40%,rgba(64,160,110,.1),rgba(64,160,110,0) 70%),radial-gradient(35% 25% at 70% 70%,rgba(242,138,91,.1),rgba(242,138,91,0) 70%)}
+.how .hg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,90px);max-width:1220px;margin:0 auto}
 .steps{list-style:none;padding:0;position:relative}
 .steps::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line);border-radius:2px}
 .steps .bar{position:absolute;left:0;top:0;width:2px;height:100%;background:var(--o);border-radius:2px;transform-origin:top;transform:scaleY(var(--p,0))}
-.st{min-height:72svh;display:flex;flex-direction:column;justify-content:center;padding-left:clamp(28px,3vw,48px)}
+.st{min-height:76svh;display:flex;flex-direction:column;justify-content:center;padding-left:clamp(28px,3vw,48px)}
 .st .no{font-size:15px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;transition:color 300ms ease}
-.st h3{font-size:clamp(34px,3.4vw,56px);margin-top:12px;transition:color 300ms ease}
+.st h3{font-size:clamp(34px,3.4vw,56px);margin-top:12px}
 .st p{font-size:clamp(17px,1.3vw,19px);color:var(--mute);margin-top:18px;max-width:25em}
-.js .st{opacity:.3;transition:opacity 500ms ease}.js .st.on{opacity:1}.st.on .no{color:var(--o)}
-.sti{display:none}
-.stk{position:sticky;top:0;height:100svh;display:grid;place-items:center}
-.stage{position:relative;height:min(74svh,700px);aspect-ratio:486/1000}
-.stage::before{content:"";position:absolute;left:50%;top:50%;width:230%;aspect-ratio:1;translate:-50% -50%;z-index:-1;background:radial-gradient(closest-side,rgba(255,211,174,.7),rgba(220,238,227,.5) 50%,rgba(220,238,227,0) 100%)}
-.dv{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 50px 50px rgba(20,32,26,.22));opacity:0;transform:translateY(24px) scale(.97);transition:opacity 500ms var(--ease),transform 700ms var(--ease)}
-.dv.on{opacity:1;transform:none}
-.stage .win.a{left:-30%;top:16%}.stage .win.b{right:-26%;top:60%}
+.js .st{opacity:.28;transition:opacity 500ms ease}.js .st.on{opacity:1}.st.on .no{color:var(--o)}
+.stm{display:none}
+.stk{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.stage{position:relative;height:min(70svh,680px);aspect-ratio:486/1000;margin-left:8%}
+.stage .ph{position:absolute;inset:0}
+.snw{position:absolute;left:calc(100% + 18px);top:var(--t,22%);z-index:4;opacity:0;transform:translateX(-14px) scale(.97);filter:blur(6px);transition:opacity 500ms var(--ease),transform 700ms var(--ease),filter 500ms var(--ease);pointer-events:none}
+.snw.on{opacity:1;transform:none;filter:blur(0)}
+.snw[data-i="1"]{--t:44%}.snw[data-i="2"]{--t:66%}
 
-/* base: light dawn panel */
-.base{color:var(--ink);padding:var(--sec) 0 var(--pad);background:linear-gradient(180deg,#EAF3EE 0%,#F4F1EA 55%,#FBE9DA 100%)}
-.base::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(45% 40% at 85% 10%,rgba(255,211,174,.6),rgba(255,211,174,0) 70%),radial-gradient(40% 40% at 10% 30%,rgba(255,255,255,.8),rgba(255,255,255,0) 70%)}
-.base .sh p{color:var(--mute)}
-.scene{position:relative;margin:0 var(--pad);border-radius:calc(var(--rad) - 8px);overflow:hidden;aspect-ratio:16/9}
-.scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.chip{position:absolute;z-index:2;padding:12px 22px;border-radius:999px;background:rgba(18,30,24,.62);color:#fff;font-weight:600;font-size:clamp(14px,1.1vw,17px);box-shadow:0 18px 40px -20px rgba(0,0,0,.6)}
-.c1{left:9%;top:16%}.c2{left:5%;top:45%}.c3{right:8%;top:12%}.c4{right:4%;top:40%}.c5{left:12%;top:73%}.c6{right:11%;top:71%}
-.scene .w1{left:18%;top:26%}.scene .w2{right:15%;top:22%}.scene .w3{right:13%;top:54%}
-.js .chip{opacity:0;transform:translateY(14px);filter:blur(6px);transition:opacity 600ms var(--ease),transform 800ms var(--ease),filter 600ms var(--ease);transition-delay:var(--d)}
-.js .scene.in .chip{opacity:1;transform:none;filter:blur(0)}
+/* base: animated phone + feature list */
+.base{padding:var(--sec) var(--in);background:radial-gradient(55% 50% at 15% 20%,rgba(64,160,110,.18),rgba(64,160,110,0) 70%),radial-gradient(50% 50% at 88% 85%,rgba(242,138,91,.22),rgba(242,138,91,0) 70%),#fff}
+.bg3{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(24px,4vw,70px);align-items:center;max-width:1200px;margin:0 auto}
+.bp{width:clamp(240px,22vw,320px)}
+.fcs{display:grid;gap:14px}
+.fc{position:relative;text-align:left;border:0;cursor:pointer;padding:22px 24px;border-radius:24px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px var(--line);transition:background-color 300ms ease,box-shadow 300ms ease,transform 160ms var(--ease);overflow:hidden}
+.fc:active{transform:scale(.98)}
+.fc b{display:block;font-size:clamp(20px,1.6vw,24px);font-weight:500;letter-spacing:-.025em}
+.fc span{display:block;font-size:15.5px;color:var(--mute);margin-top:6px;line-height:1.45}
+.fc .pg{position:absolute;left:24px;right:24px;bottom:0;height:3px;border-radius:3px;background:var(--o);transform-origin:left;transform:scaleX(0)}
+.fc.on{background:#fff;box-shadow:0 0 0 1px rgba(19,32,26,.06),0 30px 60px -36px rgba(19,32,26,.4)}
+.fc.on .pg{animation:pg 3200ms linear forwards}
+.fc:not(.on) b{opacity:.75}
+@keyframes pg{to{transform:scaleX(1)}}
 
-/* chaos -> order: toggle */
+/* chaos -> order: typographic flips */
 .ord{position:relative;isolation:isolate}
-.ord::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,0),#F3F7F4 18%,#F3F7F4 82%,rgba(255,255,255,0))}
-.seg{display:inline-flex;position:relative;padding:5px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line),0 10px 24px -18px rgba(20,32,26,.4);margin-top:30px}
-.seg button{position:relative;z-index:2;border:0;background:none;font:inherit;font-weight:600;font-size:15.5px;padding:11px 24px;border-radius:999px;cursor:pointer;color:var(--mute);transition:color 220ms ease}
-.seg button[aria-pressed=true]{color:#fff}
-.seg .kn{position:absolute;z-index:1;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--g);transition:transform 420ms cubic-bezier(.77,0,.175,1),width 420ms cubic-bezier(.77,0,.175,1),background-color 300ms ease}
-.chaos[data-s=a] ~ * .seg .kn{background:var(--ink)}
-.board{position:relative;max-width:1080px;margin:0 auto;border-radius:var(--rad);padding:clamp(28px,4vw,56px);background:#fff;box-shadow:0 0 0 1px var(--line),0 50px 90px -60px rgba(20,32,26,.35);overflow:hidden;transition:background-color 600ms ease}
-.board[data-s=a]{background:#FBF5EC}
-.board .cap{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:26px}
-.board .cap b{font-size:clamp(24px,2.4vw,34px);line-height:1.15;font-weight:500;letter-spacing:-.03em}
-.board .cap span{font-size:15px;color:var(--mute)}
-.cap .ca,.cap .cb{transition:opacity 300ms ease}
-.board[data-s=a] .cb,.board[data-s=b] .ca{display:none}
-.chaos{list-style:none;padding:0;position:relative;height:460px;container-type:inline-size}
-.ch{position:absolute;left:50%;top:0;width:min(560px,100%);display:flex;align-items:center;gap:16px;padding:16px 22px 16px 16px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line),0 18px 34px -26px rgba(20,32,26,.45);
- transform:translate(-50%,var(--oy));transition:transform 900ms cubic-bezier(.77,0,.175,1),background-color 500ms ease,box-shadow 500ms ease;transition-delay:var(--d)}
-.board[data-s=a] .ch{transform:translate(calc(-50% + var(--mx)),var(--my)) rotate(var(--mr));background:#FFFDF8;box-shadow:0 0 0 1px rgba(120,90,50,.12),0 24px 40px -26px rgba(90,60,30,.45)}
-.ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--mint);transition:background-color 400ms ease}
-.ic svg{width:18px;height:18px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.ic .x{stroke:#B49A7C;opacity:0;transition:opacity 300ms ease}.ic .v{stroke:var(--g);stroke-dasharray:24;stroke-dashoffset:0;transition:stroke-dashoffset 500ms var(--ease) 300ms}
-.board[data-s=a] .ic{background:#F3E9DC}.board[data-s=a] .ic .x{opacity:1}.board[data-s=a] .ic .v{stroke-dashoffset:24;transition-delay:0ms}
-.tx{position:relative;display:grid;font-size:clamp(16px,1.35vw,19px);font-weight:500}
-.tx s,.tx b{grid-area:1/1;font-weight:500;text-decoration:none;transition:opacity 400ms ease,filter 400ms ease}
-.tx s{color:#8C7A66;opacity:0;filter:blur(4px)}
-.board[data-s=a] .tx s{opacity:1;filter:none}.board[data-s=a] .tx b{opacity:0;filter:blur(4px)}
-@media (prefers-reduced-motion:reduce){.ch{transition:none}}
+.opin{height:240svh}
+.oin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--in)}
+.flips{list-style:none;padding:0;max-width:1180px;margin:0 auto;width:100%}
+.fl{display:grid;grid-template-columns:minmax(180px,.7fr) 1.3fr;align-items:center;gap:30px;padding:clamp(10px,1.4vh,18px) 0;border-top:1px solid var(--line)}
+.fl:last-child{border-bottom:1px solid var(--line)}
+.lb{font-size:clamp(15px,1.2vw,18px);color:var(--mute);font-weight:500}
+.vv{position:relative;display:grid;overflow:hidden;font-size:clamp(30px,3.3vw,54px);letter-spacing:-.045em;line-height:1.1;font-weight:500}
+.vv s,.vv b{grid-area:1/1;font-weight:500;text-decoration:none;transition:transform 700ms var(--eio),opacity 500ms ease,filter 500ms ease}
+.vv s{color:#A7AEAA;background:linear-gradient(var(--o),var(--o)) 0 55%/0% 3px no-repeat;transition:transform 700ms var(--eio) 350ms,opacity 500ms ease 350ms,filter 500ms ease 350ms,background-size 400ms var(--ease)}
+.vv b{color:var(--g);transform:translateY(100%);opacity:0;filter:blur(6px)}
+.fl.f .vv s{background-size:100% 3px;transform:translateY(-100%);opacity:0;filter:blur(6px)}
+.fl.f .vv b{transform:none;opacity:1;filter:blur(0);transition-delay:500ms}
+.ohint{max-width:1180px;margin:22px auto 0;width:100%;display:flex;justify-content:space-between;color:var(--mute);font-size:15px}
+.ohint b{font-weight:600;color:var(--g)}
+
 /* faq */
 .faq{max-width:880px;margin:0 auto}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0;font-size:clamp(19px,1.6vw,23px);font-weight:500;letter-spacing:-.015em}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--paper);position:relative;transition:transform 240ms var(--ease),background-color 200ms ease}
+.faq summary i{flex:none;width:40px;height:40px;border-radius:50%;background:#F1F6F3;position:relative;transition:transform 240ms var(--ease),background-color 200ms ease}
 .faq summary i::before,.faq summary i::after{content:"";position:absolute;left:13px;right:13px;top:19px;height:2px;border-radius:2px;background:var(--ink);transition:background-color 200ms ease}
 .faq summary i::after{transform:rotate(90deg)}
 .faq details[open] summary i{transform:rotate(45deg);background:var(--o)}.faq details[open] summary i::before,.faq details[open] summary i::after{background:#fff}
@@ -172,200 +187,207 @@ h2{font-size:clamp(40px,5vw,80px)}
 @keyframes fq{from{opacity:0;transform:translateY(-6px)}}
 
 /* final */
-.fin{color:#fff;text-align:center;padding:var(--sec) var(--in) 0;background:#0D2219}
+.fin{color:#fff;text-align:center;padding:var(--sec) var(--in) 0;background:#0D1A20}
 .fin>.fab{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.fin::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,14,18,.35),rgba(6,14,18,.1) 50%,rgba(6,14,18,.35))}
-.fin .ac{color:var(--peach)}.fin>p{max-width:28em;margin:22px auto 0;font-size:clamp(17px,1.35vw,20px);color:rgba(255,255,255,.82)}
-.fin .cta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:36px}
-.fin .free{margin-top:22px;font-size:15.5px;color:rgba(255,255,255,.72)}.fin .free a{color:#fff;text-decoration:underline;text-underline-offset:4px}
-.fst{position:relative;width:min(900px,100%);margin:clamp(56px,6vw,90px) auto 0;height:clamp(380px,40vw,560px)}
-.fst>img{position:absolute;left:50%;top:0;translate:-50% 0;width:clamp(240px,26vw,340px);filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
-.fst .f1{left:3%;top:16%}.fst .f2{right:3%;top:44%}
+.fin::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,14,18,.35),rgba(6,14,18,.08) 50%,rgba(6,14,18,.4))}
+.fin .ac{color:#FFC7A6}.fin>p{max-width:28em;margin:22px auto 0;font-size:clamp(17px,1.35vw,20px);color:rgba(255,255,255,.84)}
+.fin .cta{display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap;margin-top:36px}
+.fin .tlink{color:#fff}
+.fin .free{margin-top:20px;font-size:15.5px;color:rgba(255,255,255,.72)}.fin .free a{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.fst{position:relative;width:min(340px,70vw);margin:clamp(56px,6vw,90px) auto 0;aspect-ratio:486/700;overflow:visible}
+.fst .ph{width:100%}
 .fin>*{position:relative}
 
 /* footer */
-.foot{padding:clamp(56px,6vw,90px) var(--in) 0;overflow:hidden}
-.fg{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px;max-width:1260px;margin:0 auto}
-.fg h4{font-weight:600;font-size:15px;margin-bottom:14px}
-.fg a{display:block;color:var(--mute);margin-bottom:9px;font-size:15.5px;transition:color 200ms ease}
+.foot{position:relative;padding:clamp(70px,7vw,110px) var(--in) 0;overflow:hidden}
+.fg{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:30px;max-width:1260px;margin:0 auto}
+.fg h4{font-weight:600;font-size:14px;letter-spacing:.02em;color:var(--ink);margin-bottom:16px}
+.fg a{display:block;color:var(--mute);margin-bottom:10px;font-size:15.5px;transition:color 200ms ease}
 @media (hover:hover){.fg a:hover{color:var(--ink)}}
-.fg p{color:var(--mute);font-size:15.5px;max-width:22em;margin-top:14px}
-.legal{max-width:1260px;margin:40px auto 0;color:var(--mute);font-size:14px}
-.word{font-weight:700;letter-spacing:-.07em;line-height:.76;font-size:clamp(120px,27vw,430px);text-align:center;margin:clamp(30px,4vw,60px) 0 -.03em;user-select:none;background:linear-gradient(180deg,var(--g),#3A8C63);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fg a.logo{display:flex;color:var(--ink);font-size:21px;margin:0}
+.fg p{color:var(--mute);font-size:15.5px;max-width:22em;margin-top:16px}
+.legal{max-width:1260px;margin:44px auto 0;display:flex;justify-content:space-between;gap:20px;color:var(--mute);font-size:14px;padding-top:22px;border-top:1px solid var(--line)}
+.word{font-weight:700;letter-spacing:-.075em;line-height:.8;font-size:clamp(130px,28vw,450px);text-align:center;margin:clamp(20px,3vw,40px) 0 -.07em;user-select:none;color:var(--g);
+ background:linear-gradient(180deg,rgba(29,91,63,.25),rgba(29,91,63,0) 60%),url(img/bg-vysh2.webp) 80% 75%/cover;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
 /* reveal */
-.js .rv{opacity:0;transform:translateY(24px);filter:blur(4px);transition:opacity 760ms var(--ease),transform 860ms var(--ease),filter 760ms var(--ease);transition-delay:var(--d,0ms)}
+.js .rv{opacity:0;transform:translateY(24px);filter:blur(5px);transition:opacity 800ms var(--ease),transform 900ms var(--ease),filter 800ms var(--ease);transition-delay:var(--d,0ms)}
 .js .rv.in{opacity:1;transform:none;filter:blur(0)}
 .lu{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
-.js .lu>span{display:block;transform:translateY(108%);transition:transform 1000ms var(--ease);transition-delay:var(--d,0ms)}
+.js .lu>span{display:block;transform:translateY(108%);transition:transform 1100ms var(--ease);transition-delay:var(--d,0ms)}
 .js .lu.in>span{transform:none}
-.js .hero .lead,.js .hero .cta{opacity:0;transform:translateY(14px);transition:opacity 800ms var(--ease),transform 900ms var(--ease)}
-.js .hero.in .lead{opacity:1;transform:none;transition-delay:280ms}.js .hero.in .cta{opacity:1;transform:none;transition-delay:400ms}
+.w{display:inline-block;white-space:pre}
+.js [data-split] .w{opacity:0;transform:translateY(.35em);filter:blur(8px);transition:opacity 700ms var(--ease),transform 900ms var(--ease),filter 700ms var(--ease);transition-delay:calc(var(--i)*55ms)}
+.js [data-split].in .w{opacity:1;transform:none;filter:blur(0)}
+.js .hero .lead,.js .hero .cta{opacity:0;transform:translateY(14px);filter:blur(4px);transition:opacity 800ms var(--ease),transform 900ms var(--ease),filter 800ms var(--ease)}
+.js .hero.in .lead{opacity:1;transform:none;filter:blur(0);transition-delay:320ms}.js .hero.in .cta{opacity:1;transform:none;filter:blur(0);transition-delay:440ms}
 
-/* scroll-driven extras */
 @supports (animation-timeline:view()){
  @media (prefers-reduced-motion:no-preference){
-  .duoh{animation:spread linear both;animation-timeline:scroll(root);animation-range:0 600px}
+  .duoh .hc.vid video,.duoh .hc.vid img{animation:hz linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  .hc.dev .ph{animation:pp linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
   .dc>img{animation:par linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-  .scene>img{animation:scz linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
   .fin>.fab{animation:fabp linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-  .fst>img{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
-  .word{animation:wd linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+  .fst{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  .word{animation:wd linear both;animation-timeline:view();animation-range:entry 0% cover 70%}
+  .bp{animation:bpp linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
  }
 }
-@keyframes spread{to{transform:translateY(-30px)}}
+@keyframes hz{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes pp{from{translate:-50% 40px}to{translate:-50% -30px}}
+@keyframes bpp{from{translate:0 40px}to{translate:0 -40px}}
 @keyframes par{from{transform:translateY(-3%)}to{transform:translateY(3%)}}
-@keyframes scz{from{transform:scale(1.1)}to{transform:scale(1)}}
 @keyframes fabp{from{transform:scale(1.12) translateY(-2%)}to{transform:scale(1.02) translateY(2%)}}
 @keyframes up{from{transform:translateY(120px)}to{transform:none}}
-@keyframes wd{from{transform:translateY(40%)}to{transform:none}}
-@keyframes bob{50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion:no-preference){.in .win.bob{animation:bob 5s ease-in-out 1.2s infinite}}
+@keyframes wd{from{transform:translateY(35%);opacity:.2}to{transform:none;opacity:1}}
 
 @media (max-width:980px){
  :root{--in:20px;--rad:24px}
  .nav{grid-template-columns:1fr auto;padding:18px 20px 0}.nav nav{display:none}
- .hero{padding:112px 20px 28px;min-height:0}
+ .hero{padding:112px 20px 26px}
  .hero h1{font-size:clamp(40px,11.4vw,56px)}
  .hero .lead{font-size:17px;margin-top:18px}
  .hero .cta{flex-direction:column;gap:16px;margin-top:28px}.hero .cta .pill{width:100%;justify-content:space-between}
  .duoh{grid-template-columns:1fr;margin-top:40px}
- .hc{aspect-ratio:4/4.4}
- .hc .w1{left:4%;top:8%}.hc .w2{right:4%;top:58%}
+ .hc{aspect-ratio:4/4.6}
+ .hc.dev .ph{width:56%;top:7%}
  .pin{height:auto}.pin-in{position:relative;height:auto;padding:var(--sec) 20px}
  .pst{height:auto;display:grid;gap:12px;justify-items:center;margin-top:30px}
  .phw{position:relative;left:auto;translate:none;height:auto;width:100%;max-width:420px;margin-bottom:8px}
  .msg{position:relative;left:auto!important;right:auto!important;top:auto!important;width:100%;display:flex}
  .msg:nth-child(odd){justify-content:flex-start}.msg:nth-child(even){justify-content:flex-end}
- .m5,.m6{display:none}
- .cnt{right:-4px;top:-10px}
+ .m5,.m6{display:none}.cnt{right:-4px;top:-10px}
  .duo{grid-template-columns:1fr}
  .dc{aspect-ratio:auto;display:flex;flex-direction:column}.dc>img{position:relative;top:auto;height:auto;aspect-ratio:1/1.08}
  .dc::after{background:linear-gradient(180deg,rgba(6,14,10,.42) 0%,rgba(6,14,10,0) 18%,rgba(6,14,10,0) 40%,#0E1F17 62%)}
  .dc>div{position:static;padding:6px 22px 24px;margin-top:-18px}.dc>div>*{position:relative;z-index:2}.dc>div>h3{position:absolute;left:0;right:0;top:22px}
  .how .hg{grid-template-columns:1fr}.stk{display:none}
  .st{min-height:0;padding:0 0 64px 26px}.js .st{opacity:1}
- .sti{display:block;width:min(240px,70vw);margin-top:28px;filter:drop-shadow(0 30px 30px rgba(20,32,26,.2))}
- .scene{aspect-ratio:4/5}.scene>img{object-position:50% 100%}
- .chip{font-size:13px;padding:9px 14px}
- .c1{left:5%;top:5%}.c3{right:5%;top:5%}.c2,.c4,.c5,.c6,.scene .win{display:none}
- .chaos{height:440px}.ch{--oy2:0}.board{padding:22px 16px}.board .cap{flex-direction:column;gap:6px}
- .ch{width:100%;padding:13px 16px 13px 12px;gap:12px}
- .board[data-s=a] .ch{transform:translate(calc(-50% + var(--mx)*.3),calc(var(--my)*.9)) rotate(calc(var(--mr)*.6))}
+ .stm{display:block;width:min(240px,66vw);margin-top:28px}
+ .bg3{grid-template-columns:1fr;justify-items:center}
+ .bp{order:-1;width:min(250px,66vw)}
+ .fcs{width:100%}.fc{padding:18px 20px}
+ .opin{height:auto}.oin{position:relative;height:auto;padding:var(--sec) 20px}
+ .fl{grid-template-columns:1fr;gap:4px}.vv{font-size:clamp(32px,9vw,44px)}
+ .ohint{display:none}
  .faq details p{padding-right:0}
- .fst .win{max-width:230px}.fst .f1{left:0;top:6%}.fst .f2{right:0;top:44%}
  .fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}
+ .legal{flex-direction:column;gap:6px}
 }
-@media (max-width:380px){.hero h1{font-size:38px}.pill{font-size:15.5px}.nr b{font-size:13.5px}.nr span{font-size:12px}}
+@media (max-width:380px){.hero h1{font-size:38px}.pill{font-size:15.5px}}
 .js #pst.mob .mi{opacity:0;transform:translateY(16px);transition:opacity 520ms var(--ease),transform 640ms var(--ease);transition-delay:var(--d)}
 .js #pst.mob.in .mi{opacity:1;transform:none}</style></head><body>
-<header class="nav"><a class="logo" href="index.html" aria-label="Вільно"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg><span>Вільно</span></a>
+<header class="nav"><a class="logo" href="index.html" aria-label="Вільно"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span><span>Вільно</span></a>
 <nav><a href="#how">Як це працює</a><a href="pricing.html">Ціна</a><a href="guide.html">Урок за 2 хвилини</a></nav><a class="pill dk sm" href="https://app.vilno.pro/#welcome"><span>Спробувати</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></header>
 <main>
 <section class="hero" id="hero">
- <h1><span class="lu" style="--d:0ms"><span>Бронювання будиночків</span></span><span class="lu" style="--d:90ms"><span><span class="ac">без переписки.</span></span></span></h1>
- <p class="lead">Гість сам бачить вільні дати й ціну та бронює за вашим посиланням. Один будиночок — <span class="chipf">безкоштовно</span> назавжди.</p>
+ <h1><span class="lu" style="--d:0ms"><span>Бронювання будиночків</span></span><span class="lu" style="--d:110ms"><span><span class="ac">без переписки.</span></span></span></h1>
+ <p class="lead">Гість сам бачить вільні дати й ціну та бронює за вашим посиланням. Один будиночок — <strong>безкоштовно</strong> назавжди.</p>
  <div class="cta"><a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати безкоштовно</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="tlink" href="https://app.vilno.pro/#free">Подивитися демо</a></div>
  <div class="duoh" id="duoh">
-  <div class="hc"><img class="ph" src="img/host-m.webp" alt="" width="540" height="810"><video id="hvid" muted loop playsinline preload="none" aria-label="Власниця будиночків у Карпатах отримує бронь на телефон"></video></div>
-  <div class="hc dev"><img class="d" src="img/dev-offer.webp" alt="Застосунок Вільно: вільні будиночки з цінами" width="486" height="1000">
-   <div class="win w1 bob" style="--d:700ms"><div class="nr"><span class="ti"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span><div><b>Нова заявка</b><span>Оксана · «З чаном», 20–22 грудня</span></div></div></div><div class="win w2 bob" style="--d:1000ms"><div class="nr"><img src="img/av3.webp" alt="" width="160" height="160" loading="lazy"><div><b>Оплачено</b><span>Ірина · на вашу картку</span></div><em>5 600 ₴</em></div></div></div>
+  <div class="hc vid"><img src="img/owner.webp" alt="" width="720" height="1280"><video id="hvid" muted loop playsinline preload="none" aria-label="Власниця будиночків уранці на терасі перевіряє нову бронь"></video></div>
+  <div class="hc dev"><div class="ph "><div class="scr" style="left:6.155%;top:2.682%;width:87.865%;height:94.585%"><img class="sc on" src="img/scr-offer2.webp" alt="Застосунок Вільно: вільні будиночки з цінами" width="683" height="1513" loading="lazy"><div class="bns" id="bns"><div class="bn on"><span class="ni"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span></span><div><b>Нова заявка</b><span>Оксана · «З чаном», 20–22 грудня</span></div><small>зараз</small></div><div class="bn"><span class="ni"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span></span><div><b>Оплачено · 5 600 ₴</b><span>Ірина Савчук · на вашу картку</span></div><small>зараз</small></div><div class="bn"><span class="ni"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span></span><div><b>Гість обрав дати</b><span>«Біля озера» · 2 ночі · 2 гості</span></div><small>зараз</small></div></div></div><img class="fr" src="img/frame.webp" alt="" width="486" height="1000" loading="lazy"></div></div>
  </div>
 </section>
 
-<section class="prob" id="prob"><div class="pin" id="ppin"><div class="pin-in">
- <h2 class="rv">Одне питання. <span class="ac">Сто разів</span> на день.</h2>
- <p class="sub rv" style="--d:100ms">У сезон телефон не замовкає. І щоразу треба згадати, що вільно, і порахувати ціну.</p>
- <div class="pst" id="pst"><div class="phw"><div class="ph"><img src="img/problem.webp" alt="Власниця будиночків увечері з телефоном і зошитом бронювань" width="1100" height="1376" loading="lazy"></div><span class="cnt" id="cnt">0 нових</span></div><div class="msg m1"><div class="mi" style="--d:0ms"><img src="img/av1.webp" alt="" width="160" height="160" loading="lazy"><div><small><b>Оксана</b> · Instagram · 09:12</small><p>Добрий день! А на двох із чаном є?</p></div></div></div><div class="msg m2"><div class="mi" style="--d:120ms"><img src="img/av2.webp" alt="" width="160" height="160" loading="lazy"><div><small><b>Максим</b> · Telegram · 09:40</small><p>На ці вихідні вільно?</p></div></div></div><div class="msg m3"><div class="mi" style="--d:240ms"><img src="img/av3.webp" alt="" width="160" height="160" loading="lazy"><div><small><b>Ірина</b> · Viber · 10:05</small><p>Скільки буде за дві ночі?</p></div></div></div><div class="msg m4"><div class="mi" style="--d:360ms"><img src="img/av4.webp" alt="" width="160" height="160" loading="lazy"><div><small><b>Тарас</b> · Telegram · 11:31</small><p>Можна з собакою?</p></div></div></div><div class="msg m5"><div class="mi" style="--d:480ms"><img src="img/av5.webp" alt="" width="160" height="160" loading="lazy"><div><small><b>Наталія</b> · Instagram · 12:18</small><p>А передоплата яка?</p></div></div></div><div class="msg m6"><div class="mi" style="--d:600ms"><img src="img/av6.webp" alt="" width="160" height="160" loading="lazy"><div><small><b>Василь</b> · Viber · 13:02</small><p>Нас буде шестеро, є щось?</p></div></div></div></div>
+<section class="prob"><div class="pin" id="ppin"><div class="pin-in">
+ <h2 data-split>Одне питання. <span class="ac">Сто разів</span> на день.</h2>
+ <p class="sub rv" style="--d:150ms">У сезон телефон не замовкає. І щоразу треба згадати, що вільно, і порахувати ціну.</p>
+ <div class="pst" id="pst"><div class="phw"><div class="pho"><img src="img/problem.webp" alt="Власниця будиночків увечері з телефоном і зошитом бронювань" width="1100" height="1376" loading="lazy"></div><span class="cnt" id="cnt">0 нових</span></div><div class="msg m1"><div class="mi" style="--d:0ms"><img src="img/av1.webp" alt="" width="160" height="160" loading="lazy"><div><small><b>Оксана</b> · Instagram · 09:12</small><p>Добрий день! А на двох із чаном є?</p></div></div></div><div class="msg m2"><div class="mi" style="--d:120ms"><img src="img/av2.webp" alt="" width="160" height="160" loading="lazy"><div><small><b>Максим</b> · Telegram · 09:40</small><p>На ці вихідні вільно?</p></div></div></div><div class="msg m3"><div class="mi" style="--d:240ms"><img src="img/av3.webp" alt="" width="160" height="160" loading="lazy"><div><small><b>Ірина</b> · Viber · 10:05</small><p>Скільки буде за дві ночі?</p></div></div></div><div class="msg m4"><div class="mi" style="--d:360ms"><img src="img/av4.webp" alt="" width="160" height="160" loading="lazy"><div><small><b>Тарас</b> · Telegram · 11:31</small><p>Можна з собакою?</p></div></div></div><div class="msg m5"><div class="mi" style="--d:480ms"><img src="img/av5.webp" alt="" width="160" height="160" loading="lazy"><div><small><b>Наталія</b> · Instagram · 12:18</small><p>А передоплата яка?</p></div></div></div><div class="msg m6"><div class="mi" style="--d:600ms"><img src="img/av6.webp" alt="" width="160" height="160" loading="lazy"><div><small><b>Василь</b> · Viber · 13:02</small><p>Нас буде шестеро, є щось?</p></div></div></div></div>
  <p class="stmt" id="stmt">Зошит, три месенджери й калькулятор. <span class="ac">Вільно</span> збирає все в одному застосунку.</p>
 </div></div></section>
 
 <section class="sec" style="padding-top:clamp(40px,5vw,80px)">
- <div class="sh"><h2 class="rv">Гість пише — <span class="ac">Вільно</span> відповідає</h2><p class="rv" style="--d:100ms">Календар, ціни й бронювання ваших будиночків в одному застосунку. Без сайту, без Booking і без зошита.</p></div>
+ <div class="sh"><h2 data-split>Гість пише — <span class="ac">Вільно</span> відповідає</h2><p class="rv" style="--d:150ms">Календар, ціни й бронювання ваших будиночків в одному застосунку. Без сайту, без Booking і без зошита.</p></div>
  <div class="duo">
-  <div class="dc rv"><img src="img/mk-owner.webp" alt="Власник надсилає гостю пропозицію з телефона" width="1100" height="1376" loading="lazy"><div><h3>Для власника</h3><div><p>Обираєте дати — пропозиція з фото й цінами готова за два дотики.</p><a class="pill w" href="#how"><span>Як це працює</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
-  <div class="dc rv" style="--d:100ms"><img src="img/mk-guest.webp" alt="Гість бронює будиночок на своєму телефоні" width="1100" height="1376" loading="lazy"><div><h3>Для гостя</h3><div><p>Гість бачить вільні дати й бронює сам, навіть коли ви спите.</p><a class="pill w" href="https://app.vilno.pro/#free"><span>Подивитися демо</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
+  <div class="dc dn" id="dc1"><img src="img/mk-owner.webp" alt="Власник надсилає гостю пропозицію з телефона" width="1100" height="1376" loading="lazy"><div><h3>Для власника</h3><div><p>Обираєте дати — пропозиція з фото й цінами готова за два дотики.</p><a class="pill w" href="#how"><span>Як це працює</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
+  <div class="dc up" id="dc2"><img src="img/mk-guest.webp" alt="Гість бронює будиночок на своєму телефоні" width="1100" height="1376" loading="lazy"><div><h3>Для гостя</h3><div><p>Гість бачить вільні дати й бронює сам, навіть коли ви спите.</p><a class="pill w" href="https://app.vilno.pro/#free"><span>Подивитися демо</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
  </div>
 </section>
 
 <section class="sec how" id="how">
- <div class="sh"><h2 class="rv">Як працює <span class="ac">Вільно</span></h2><p class="rv" style="--d:100ms">Три кроки від першого питання гостя до оплаченої броні.</p></div>
- <div class="hg"><ol class="steps" id="steps"><i class="bar" id="bar"></i><li class="st" data-i="0"><span class="no">01</span><h3>Обираєте дати</h3><p>Вільно показує, які будиночки вільні, і одразу рахує суму за ночі й гостей. Не треба згадувати й рахувати.</p><img class="sti" src="img/dev-free.webp" alt="Екран застосунку: обираєте дати" width="486" height="1000" loading="lazy"></li><li class="st" data-i="1"><span class="no">02</span><h3>Надсилаєте пропозицію</h3><p>Фото, ціни й посилання йдуть гостю в той месенджер, де він вам написав. Два дотики.</p><img class="sti" src="img/dev-offer.webp" alt="Екран застосунку: надсилаєте пропозицію" width="486" height="1000" loading="lazy"></li><li class="st" data-i="2"><span class="no">03</span><h3>Гість бронює сам</h3><p>Обирає будиночок, лишає ім’я й телефон і платить за вашими реквізитами. Ви отримуєте заявку й гроші.</p><img class="sti" src="img/dev-pay.webp" alt="Екран застосунку: гість бронює сам" width="486" height="1000" loading="lazy"></li></ol>
-  <div class="stk"><div class="stage"><img class="dv on" data-i="0" src="img/dev-free.webp" alt="" width="486" height="1000" loading="lazy"><img class="dv" data-i="1" src="img/dev-offer.webp" alt="" width="486" height="1000" loading="lazy"><img class="dv" data-i="2" src="img/dev-pay.webp" alt="" width="486" height="1000" loading="lazy"><div class="win a in bob" style="--d:0ms"><div class="nr"><img src="img/av2.webp" alt="" width="160" height="160" loading="lazy"><div><b>Максим</b><span>Telegram · На ці вихідні вільно?</span></div></div></div><div class="win b in bob" style="--d:0ms"><div class="nr"><span class="ti"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span><div><b>Пропозицію надіслано</b><span>3 будиночки · від 3 800 ₴</span></div></div></div></div></div></div>
+ <div class="sh"><h2 data-split>Як працює <span class="ac">Вільно</span></h2><p class="rv" style="--d:150ms">Три кроки від першого питання гостя до оплаченої броні.</p></div>
+ <div class="hg"><ol class="steps" id="steps"><i class="bar" id="bar"></i><li class="st" data-i="0"><span class="no">01</span><h3>Обираєте дати</h3><p>Вільно показує, які будиночки вільні, і одразу рахує суму за ночі й гостей.</p><div class="stm"><div class="ph "><div class="scr" style="left:6.155%;top:2.682%;width:87.865%;height:94.585%"><img class="sc on" src="img/scr-free.webp" alt="Обираєте дати" width="683" height="1513" loading="lazy"></div><img class="fr" src="img/frame.webp" alt="" width="486" height="1000" loading="lazy"></div></div></li><li class="st" data-i="1"><span class="no">02</span><h3>Надсилаєте пропозицію</h3><p>Фото, ціни й посилання йдуть гостю в той месенджер, де він вам написав. Два дотики.</p><div class="stm"><div class="ph "><div class="scr" style="left:6.155%;top:2.682%;width:87.865%;height:94.585%"><img class="sc on" src="img/scr-offer2.webp" alt="Надсилаєте пропозицію" width="683" height="1513" loading="lazy"></div><img class="fr" src="img/frame.webp" alt="" width="486" height="1000" loading="lazy"></div></div></li><li class="st" data-i="2"><span class="no">03</span><h3>Гість бронює сам</h3><p>Обирає будиночок, лишає ім’я й телефон і платить за вашими реквізитами.</p><div class="stm"><div class="ph "><div class="scr" style="left:6.155%;top:2.682%;width:87.865%;height:94.585%"><img class="sc on" src="img/scr-pagepv.webp" alt="Гість бронює сам" width="683" height="1513" loading="lazy"></div><img class="fr" src="img/frame.webp" alt="" width="486" height="1000" loading="lazy"></div></div></li></ol>
+  <div class="stk"><div class="stage" id="stage"><div class="ph "><div class="scr" style="left:6.155%;top:2.682%;width:87.865%;height:94.585%"><img class="sc on" src="img/scr-free.webp" alt="Обираєте дати" width="683" height="1513" loading="lazy"><img class="sc" src="img/scr-offer2.webp" alt="Надсилаєте пропозицію" width="683" height="1513" loading="lazy"><img class="sc" src="img/scr-pagepv.webp" alt="Гість бронює сам" width="683" height="1513" loading="lazy"></div><img class="fr" src="img/frame.webp" alt="" width="486" height="1000" loading="lazy"></div><div class="snw on" data-i="0"><div class="nt sn" style="--d:0ms"><img src="img/av2.webp" alt="" width="160" height="160" loading="lazy"><div><b>Максим · Telegram</b><span>На ці вихідні вільно?</span></div></div></div><div class="snw" data-i="1"><div class="nt sn" style="--d:0ms"><span class="ni"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span></span><div><b>Пропозицію надіслано</b><span>3 будиночки · від 3 800 ₴</span></div></div></div><div class="snw" data-i="2"><div class="nt sn" style="--d:0ms"><img src="img/av1.webp" alt="" width="160" height="160" loading="lazy"><div><b>Оксана забронювала</b><span>«З чаном» · 20–22 грудня</span></div><em>5 600 ₴</em></div></div></div></div></div>
 </section>
 
-<section class="card base">
- <div class="sh" style="padding:0 var(--in)"><h2 class="rv">Уся база в <span class="ac">одному</span> телефоні</h2><p class="rv" style="--d:100ms">Календар, записи, гроші, чан і баня. Ви бачите все, де б не були.</p></div>
- <div class="scene" id="scene"><img src="img/mk-base.webp" alt="Екран «Гроші» в застосунку Вільно" width="2200" height="1238" loading="lazy">
-  <div class="chip c1" style="--d:0ms">Календар</div><div class="chip c2" style="--d:90ms">Чан і баня</div><div class="chip c3" style="--d:180ms">Записи</div><div class="chip c4" style="--d:270ms">Своя сторінка</div><div class="chip c5" style="--d:360ms">Нагадування</div><div class="chip c6" style="--d:450ms">Витрати</div>
-  <div class="win big w1 bob" style="--d:250ms"><small>Отримано за грудень</small><strong>18 560 ₴</strong></div><div class="win w2 bob" style="--d:380ms"><div class="nr"><img src="img/av5.webp" alt="" width="160" height="160" loading="lazy"><div><b>Нова заявка · Наталія</b><span>Біля озера, 25–27 грудня</span></div></div></div><div class="win big w3 bob" style="--d:500ms"><small>Чан · сьогодні</small><strong style="font-size:20px">15:00–17:00</strong></div>
- </div>
+<section class="card nz base" id="base">
+ <div class="sh"><h2 data-split>Уся база в <span class="ac">одному</span> телефоні</h2><p class="rv" style="--d:150ms">Календар, записи, гроші й події. Торкніться, щоб подивитися кожен екран.</p></div>
+ <div class="bg3"><div class="fcs"><button type="button" class="fc on" data-i="0"><b>Календар</b><span>Усі будиночки, чан і баня на одному екрані. Накладок немає.</span><i class="pg"></i></button><button type="button" class="fc" data-i="1"><b>Записи</b><span>Хто їде, хто відпочиває і хто ще не заплатив.</span><i class="pg"></i></button></div><div class="ph bp"><div class="scr" style="left:6.155%;top:2.682%;width:87.865%;height:94.585%"><img class="sc on" src="img/scr-cal.webp" alt="Календар" width="683" height="1513" loading="lazy"><img class="sc" src="img/scr-bookings.webp" alt="Записи" width="683" height="1513" loading="lazy"><img class="sc" src="img/scr-money.webp" alt="Гроші" width="683" height="1513" loading="lazy"><img class="sc" src="img/scr-news.webp" alt="Події" width="683" height="1513" loading="lazy"></div><img class="fr" src="img/frame.webp" alt="" width="486" height="1000" loading="lazy"></div><div class="fcs"><button type="button" class="fc" data-i="2"><b>Гроші</b><span>Отримано, очікується, витрати й зайнятість за місяць.</span><i class="pg"></i></button><button type="button" class="fc" data-i="3"><b>Події</b><span>Нова заявка чи оплата — приймаєте одним дотиком.</span><i class="pg"></i></button></div></div>
 </section>
 
-<section class="sec ord">
- <div class="sh"><h2 class="rv">Замість хаосу — <span class="ac">порядок</span></h2><p class="rv" style="--d:100ms">Перемкніть і подивіться, що зникає з вашого дня.</p>
-  <div class="seg rv" style="--d:160ms" id="seg"><span class="kn"></span><button type="button" aria-pressed="true" data-s="a">Без Вільно</button><button type="button" aria-pressed="false" data-s="b">З Вільно</button></div></div>
- <div class="board" id="board" data-s="a"><div class="cap"><b><span class="ca">П’ять справ, які ви тримаєте в голові</span><span class="cb">Усе це тепер робить застосунок</span></b><span><span class="ca">Сезон, вечір, 40 повідомлень</span><span class="cb">Ви — лише приймаєте бронь</span></span></div>
-  <ul class="chaos" id="chaos"><li class="ch" style="--mx:-22cqw;--my:24px;--mr:-6deg;--oy:0px;--d:0ms"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="x" d="M7 7l10 10M17 7L7 17"/><path class="v" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="tx"><s>Переписки у трьох месенджерах</s><b>Одне посилання для всіх гостей</b></span></li><li class="ch" style="--mx:17cqw;--my:-4px;--mr:5deg;--oy:84px;--d:60ms"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="x" d="M7 7l10 10M17 7L7 17"/><path class="v" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="tx"><s>Зошит з датами й іменами</s><b>Календар будиночків, чану й бані</b></span></li><li class="ch" style="--mx:-14cqw;--my:190px;--mr:4deg;--oy:168px;--d:120ms"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="x" d="M7 7l10 10M17 7L7 17"/><path class="v" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="tx"><s>Ціна на калькуляторі</s><b>Готова сума за ночі й гостей</b></span></li><li class="ch" style="--mx:19cqw;--my:214px;--mr:-4deg;--oy:252px;--d:180ms"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="x" d="M7 7l10 10M17 7L7 17"/><path class="v" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="tx"><s>Дві броні на одні дати</s><b>Дати блокуються самі</b></span></li><li class="ch" style="--mx:2cqw;--my:360px;--mr:-3deg;--oy:336px;--d:240ms"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="x" d="M7 7l10 10M17 7L7 17"/><path class="v" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="tx"><s>Нагадування про оплату вручну</s><b>Гроші на картку й нагадування</b></span></li></ul></div>
-</section>
+<section class="ord"><div class="opin" id="opin"><div class="oin">
+ <div class="sh" style="margin-bottom:clamp(30px,4vw,56px)"><h2 data-split>Замість хаосу — <span class="ac">порядок</span></h2></div>
+ <ul class="flips" id="flips"><li class="fl" data-i="0"><span class="lb">Відповідь гостю</span><span class="vv"><s>20 хвилин</s><b>2 дотики</b></span></li><li class="fl" data-i="1"><span class="lb">Де записані броні</span><span class="vv"><s>У зошиті</s><b>У календарі</b></span></li><li class="fl" data-i="2"><span class="lb">Месенджерів для броні</span><span class="vv"><s>Три</s><b>Одне посилання</b></span></li><li class="fl" data-i="3"><span class="lb">Нагадування про оплату</span><span class="vv"><s>Вручну</s><b>Самі</b></span></li><li class="fl" data-i="4"><span class="lb">Дві броні на одні дати</span><span class="vv"><s>Бувають</s><b>Ніколи</b></span></li></ul>
+ <div class="ohint"><span>Було</span><span><b>Стало з Вільно</b></span></div>
+</div></div></section>
 
-<section class="sec" style="padding-top:0"><div class="sh"><h2 class="rv">Коротко <span class="ac">про головне</span></h2></div><div class="faq rv"><details name="faq"><summary>Чи потрібен сайт або Booking?<i></i></summary><p>Ні. Пропозиції йдуть у месенджери, а своя сторінка бронювання замінює сайт. Якщо Booking чи Airbnb є — підключите за хвилину.</p></details><details name="faq"><summary>Куди йдуть гроші клієнтів?<i></i></summary><p>Напряму на вашу картку чи рахунок ФОП. Вільно не тримає й не списує ваші кошти.</p></details><details name="faq"><summary>Скільки будиночків можна додати?<i></i></summary><p>Один будиночок — безкоштовно. Більше будиночків, разом з чаном і банею погодинно, — у підписці.</p></details><details name="faq"><summary>Хто бачить дані моїх клієнтів?<i></i></summary><p>Лише ви. Ми нікому не передаємо й не продаємо дані — ні ваші, ні ваших гостей — і не показуємо реклами. Виняток один: якщо цього прямо вимагає закон. Усе, що ви внесли, належить вам: дані можна будь-коли вивантажити або видалити.</p></details><details name="faq"><summary>Це складно налаштувати?<i></i></summary><p>Ні. Додаєте будиночок, ціну й реквізити — і вже можна надсилати гостям посилання. Є урок на 2 хвилини.</p></details></div></section>
+<section class="sec" style="padding-top:clamp(40px,5vw,80px)"><div class="sh"><h2 data-split>Коротко <span class="ac">про головне</span></h2></div><div class="faq rv"><details name="faq"><summary>Чи потрібен сайт або Booking?<i></i></summary><p>Ні. Пропозиції йдуть у месенджери, а своя сторінка бронювання замінює сайт. Якщо Booking чи Airbnb є — підключите за хвилину.</p></details><details name="faq"><summary>Куди йдуть гроші клієнтів?<i></i></summary><p>Напряму на вашу картку чи рахунок ФОП. Вільно не тримає й не списує ваші кошти.</p></details><details name="faq"><summary>Скільки будиночків можна додати?<i></i></summary><p>Один будиночок — безкоштовно. Більше будиночків, разом з чаном і банею погодинно, — у підписці.</p></details><details name="faq"><summary>Хто бачить дані моїх клієнтів?<i></i></summary><p>Лише ви. Ми нікому не передаємо й не продаємо дані — ні ваші, ні ваших гостей — і не показуємо реклами. Виняток один: якщо цього прямо вимагає закон. Усе, що ви внесли, належить вам: дані можна будь-коли вивантажити або видалити.</p></details><details name="faq"><summary>Це складно налаштувати?<i></i></summary><p>Ні. Додаєте будиночок, ціну й реквізити — і вже можна надсилати гостям посилання. Є урок на 2 хвилини.</p></details></div></section>
 
 <section class="card fin">
  <img class="fab" src="img/dusk.webp" alt="" width="2688" height="1512" loading="lazy">
- <h2 class="rv">Спробуйте <span class="ac">на своїх</span> будиночках</h2><p class="rv" style="--d:100ms">Додайте перший будиночок і надішліть гостю посилання вже сьогодні. Менше переписки — більше часу на своє.</p>
- <div class="cta rv" style="--d:180ms"><a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати безкоштовно</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="pill w" href="guide.html"><span>Урок за 2 хвилини</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
- <p class="free rv" style="--d:240ms">Один будиночок — безкоштовно назавжди. <a href="pricing.html">Ціни на більше будиночків</a></p>
- <div class="fst" id="fst"><img src="img/dev-news.webp" alt="Події в застосунку Вільно" width="486" height="1000" loading="lazy">
-  <div class="win f1 bob" style="--d:200ms"><div class="nr"><img src="img/av1.webp" alt="" width="160" height="160" loading="lazy"><div><b>Оксана забронювала</b><span>«З чаном» · 20–22 грудня</span></div></div></div><div class="win big f2 bob" style="--d:380ms"><small>Оплачено на картку</small><strong>5 600 ₴</strong></div>
- </div>
+ <h2 data-split>Спробуйте <span class="ac">на своїх</span> будиночках</h2><p class="rv" style="--d:150ms">Додайте перший будиночок і надішліть гостю посилання вже сьогодні. Менше переписки — більше часу на своє.</p>
+ <div class="cta rv" style="--d:220ms"><a class="pill " href="https://app.vilno.pro/#welcome"><span>Спробувати безкоштовно</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="tlink" href="guide.html">Урок за 2 хвилини</a></div>
+ <p class="free rv" style="--d:280ms">Один будиночок — безкоштовно назавжди. <a href="pricing.html">Ціни на більше будиночків</a></p>
+ <div class="fst"><div class="ph "><div class="scr" style="left:6.155%;top:2.682%;width:87.865%;height:94.585%"><img class="sc on" src="img/scr-news.webp" alt="Події в застосунку Вільно" width="683" height="1513" loading="lazy"></div><img class="fr" src="img/frame.webp" alt="" width="486" height="1000" loading="lazy"></div></div>
 </section>
 </main>
 <footer class="foot">
- <div class="fg"><div><a class="logo" href="index.html"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg><span>Вільно</span></a><p>Бронювання будиночків без переписки. Зроблено в Україні.</p></div>
-  <div><h4>Продукт</h4><a href="#how">Як це працює</a><a href="pricing.html">Ціна</a><a href="guide.html">Урок</a></div>
+ <div class="fg"><div><a class="logo" href="index.html"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span><span>Вільно</span></a><p>Бронювання будиночків без переписки. Зроблено в Україні.</p></div>
+  <div><h4>Продукт</h4><a href="#how">Як це працює</a><a href="pricing.html">Ціна</a><a href="guide.html">Урок за 2 хвилини</a></div>
   <div><h4>Застосунок</h4><a href="https://app.vilno.pro/#welcome">Спробувати</a><a href="https://app.vilno.pro/#free">Демо</a></div>
   <div><h4>Документи</h4><a href="privacy.html">Конфіденційність</a><a href="terms.html">Умови</a></div></div>
- <p class="legal">© 2026 Вільно</p>
+ <div class="legal"><span>© 2026 Вільно</span><span>Для власників будиночків і баз відпочинку</span></div>
  <div class="word" aria-hidden="true">Вільно</div>
 </footer>
 <script>
 (()=>{
 const R=matchMedia('(prefers-reduced-motion: reduce)').matches, M=matchMedia('(max-width:980px)').matches;
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
-document.querySelectorAll('.rv,.lu').forEach(e=>{if(!e.closest('#hero'))io.observe(e)});
-const once=(el,th)=>{if(!el)return;new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){el.classList.add('in');o.disconnect()}}),{threshold:th}).observe(el)};
-['scene','fst','duoh'].forEach(id=>once(document.getElementById(id),.25));
+/* split headings into words */
+document.querySelectorAll('[data-split]').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.appendChild(s)});c.replaceWith(f)}else walk(c)})};walk(h)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.rv,.lu,[data-split],.dc').forEach(e=>{if(!e.closest('#hero'))io.observe(e)});
+const once=(el,th,fn)=>{if(!el)return;new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){el.classList.add('in');o.disconnect();fn&&fn()}}),{threshold:th}).observe(el)};
+once(document.getElementById('duoh'),.15);
 requestAnimationFrame(()=>{const h=document.getElementById('hero');h.classList.add('in');h.querySelectorAll('.lu').forEach(e=>e.classList.add('in'))});
 /* hero video */
 const v=document.getElementById('hvid'),c=navigator.connection;
-if(v&&!R&&!(c&&(c.saveData||/2g/.test(c.effectiveType||'')))){addEventListener('load',()=>{v.src='vid/host-m.mp4';v.addEventListener('canplay',()=>{v.play().catch(()=>{})},{once:true});v.load()})}
+if(v&&!R&&!(c&&(c.saveData||/2g/.test(c.effectiveType||'')))){addEventListener('load',()=>{v.src=innerWidth<700?'vid/owner-m.mp4':'vid/owner.mp4';v.addEventListener('canplay',()=>{v.play().catch(()=>{});v.style.opacity=1},{once:true});v.load()})}
 if(v){new IntersectionObserver(es=>es.forEach(e=>{if(!v.src)return;e.isIntersecting?v.play().catch(()=>{}):v.pause()})).observe(v)}
-/* one rAF scroll loop for the two pinned stories */
+/* generic cycler with pause when off-screen */
+function cycle(root,sel,ms,onStep){const it=[...root.querySelectorAll(sel)];if(it.length<2)return null;let k=0,t=null,vis=false;
+ const go=n=>{if(n===k)return;const a=it[k],b=it[n];a.classList.remove('on');a.classList.add('out');b.classList.remove('out');void b.offsetWidth;b.classList.add('on');setTimeout(()=>a.classList.remove('out'),400);k=n;onStep&&onStep(k)};
+ const run=()=>{clearInterval(t);if(!R&&vis&&!document.hidden)t=setInterval(()=>go((k+1)%it.length),ms)};
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;run()}).observe(root);document.addEventListener('visibilitychange',run);
+ return {go:n=>{go(n);run()}}}
+cycle(document.getElementById('bns'),'.bn',3000);
+/* base: phone screens synced with feature cards */
+const base=document.getElementById('base'),fcs=[...base.querySelectorAll('.fc')],bscr=base.querySelector('.bp .scr');
+const setF=k=>fcs.forEach((f,i)=>{f.classList.toggle('on',i===k);if(i===k){const p=f.querySelector('.pg');p.style.animation='none';void p.offsetWidth;p.style.animation=''}});
+const bc=cycle(bscr,'.sc',3200,setF);fcs.forEach(f=>f.addEventListener('click',()=>{const i=+f.dataset.i;bc&&bc.go(i);setF(i)}));
+/* scroll stories */
 const pin=document.getElementById('ppin'),ms=[...document.querySelectorAll('#pst .mi')],cnt=document.getElementById('cnt'),stmt=document.getElementById('stmt');
-const steps=document.getElementById('steps'),sts=[...document.querySelectorAll('.st')],dvs=[...document.querySelectorAll('.dv')],bar=document.getElementById('bar');
+const steps=document.getElementById('steps'),sts=[...document.querySelectorAll('.st')],stage=document.getElementById('stage'),sscr=[...stage.querySelectorAll('.sc')],snw=[...stage.querySelectorAll('.snw')],bar=document.getElementById('bar');
+const opin=document.getElementById('opin'),fls=[...document.querySelectorAll('.fl')];
 let cur=-1,ticking=false;
-const prog=(el,a=0)=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,(-r.top+a)/(r.height-innerHeight+a)))};
-const shown=new Set();
+const prog=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
+const E='opacity 520ms cubic-bezier(.23,1,.32,1),transform 640ms cubic-bezier(.23,1,.32,1),filter 520ms cubic-bezier(.23,1,.32,1)';
 function frame(){ticking=false;
  if(!M&&!R){const p=prog(pin);
   ms.forEach((m,i)=>{const on=p>0.06+i*0.11;m.style.opacity=on?1:0;m.style.transform=on?'none':'translateY(18px) scale(.96)';m.style.filter=on?'blur(0)':'blur(8px)'});
-  const n=Math.round(Math.min(1,p/0.75)*99);cnt.textContent=n+' нових';
-  stmt.style.opacity=p>0.78?1:0;stmt.style.transform=p>0.78?'none':'translateY(20px)'}
- if(!M){const r=steps.getBoundingClientRect(),mid=innerHeight*0.5;let k=0;
-  sts.forEach((s,i)=>{const b=s.getBoundingClientRect();if(b.top<mid)k=i});
+  cnt.textContent=Math.round(Math.min(1,p/0.75)*99)+' нових';
+  const s=p>0.78;stmt.style.opacity=s?1:0;stmt.style.transform=s?'none':'translateY(20px)';stmt.style.filter=s?'blur(0)':'blur(6px)';
+  const q=prog(opin);fls.forEach((f,i)=>f.classList.toggle('f',q>0.12+i*0.15));
+  const r=steps.getBoundingClientRect(),mid=innerHeight*0.5;let k=0;sts.forEach((x,i)=>{if(x.getBoundingClientRect().top<mid)k=i});
   bar.style.setProperty('--p',Math.min(1,Math.max(0,(mid-r.top)/r.height)).toFixed(3));
-  if(k!==cur){cur=k;sts.forEach((s,i)=>s.classList.toggle('on',i===k));dvs.forEach((d,i)=>d.classList.toggle('on',i===k))}}
+  if(k!==cur){const prev=cur;cur=k;sts.forEach((x,i)=>x.classList.toggle('on',i===k));
+   sscr.forEach((x,i)=>{x.classList.remove('out');x.classList.toggle('on',i===k);if(i===prev)x.classList.add('out')});
+   snw.forEach((x,i)=>x.classList.toggle('on',i===k))}}
 }
 const onS=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
-if(!M&&!R){ms.forEach(m=>{m.style.transition='opacity 520ms cubic-bezier(.23,1,.32,1),transform 640ms cubic-bezier(.23,1,.32,1),filter 520ms cubic-bezier(.23,1,.32,1)';m.style.transitionDelay='0ms'});stmt.style.transition='opacity 600ms ease,transform 700ms cubic-bezier(.23,1,.32,1)'}
-else{once(document.getElementById('pst'),.2);document.getElementById('pst').classList.add('mob');cnt.textContent='99 нових';sts.forEach(s=>s.classList.add('on'))}
-const board=document.getElementById('board'),seg=document.getElementById('seg'),skn=seg.querySelector('.kn'),sbs=[...seg.querySelectorAll('button')];let touched=false;
-const splace=b=>{skn.style.width=b.offsetWidth+'px';skn.style.transform=`translateX(${b.offsetLeft-5}px)`};
-const sset=v=>{board.dataset.s=v;sbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===v));splace(sbs.find(b=>b.dataset.s===v));skn.style.background=v==='a'?'#14201A':'#1D5B3F'};
-sbs.forEach(b=>b.addEventListener('click',()=>{touched=true;sset(b.dataset.s)}));
-addEventListener('load',()=>splace(sbs.find(b=>b.getAttribute('aria-pressed')==='true')));addEventListener('resize',()=>splace(sbs.find(b=>b.getAttribute('aria-pressed')==='true')));
-sset('a');new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();setTimeout(()=>{if(!touched)sset('b')},R?0:1400)}}),{threshold:.55}).observe(board);
+if(!M&&!R){ms.forEach(m=>{m.style.transition=E;m.style.transitionDelay='0ms'});stmt.style.transition=E}
+else{const pst=document.getElementById('pst');pst.classList.add('mob');once(pst,.2);cnt.textContent='99 нових';sts.forEach(s=>s.classList.add('on'));
+ fls.forEach((f,i)=>new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>f.classList.add('f'),R?0:500);o.disconnect()}}),{threshold:.8}).observe(f))}
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);frame();
 })();
 </script></body></html>

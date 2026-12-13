@@ -84,10 +84,9 @@ button:focus:not(:focus-visible){outline:none}
 .nav .pill{justify-self:end}
 
 /* hero: full-bleed */
-.hero{position:relative;z-index:3;margin:10px 10px 0;border-radius:var(--rad);box-shadow:inset 0 0 0 1px var(--line);min-height:max(680px,calc(100svh - 20px));display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);isolation:isolate;padding:clamp(92px,11vh,140px) var(--in) 0}
-.hbg{position:absolute;inset:0;z-index:-2;border-radius:inherit;overflow:hidden;background:radial-gradient(60% 50% at 15% 10%,rgba(64,160,110,.12),rgba(64,160,110,0) 70%),radial-gradient(50% 45% at 90% 8%,rgba(242,138,91,.12),rgba(242,138,91,0) 70%),linear-gradient(180deg,#fff 0%,#F5F9F6 100%)}
-.hbg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7%;background:linear-gradient(180deg,rgba(214,230,219,0),#DCE9DF);pointer-events:none}
-.hbg .hart{position:absolute;left:50%;bottom:3%;width:max(100%,1100px);height:auto;margin-left:calc(max(100%,1100px) / -2)}
+.hero{position:relative;z-index:3;margin:10px 10px 0;border-radius:var(--rad);min-height:max(680px,calc(100svh - 20px));display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);isolation:isolate;padding:clamp(92px,11vh,140px) var(--in) 0}
+.hbg{position:absolute;inset:0;z-index:-2;border-radius:inherit;overflow:hidden;background:radial-gradient(55% 40% at 12% 6%,rgba(64,160,110,.07),rgba(64,160,110,0) 70%),radial-gradient(45% 35% at 90% 6%,rgba(242,138,91,.08),rgba(242,138,91,0) 70%),#fff}
+.hbg .hart{position:absolute;left:50%;bottom:0;width:max(100%,1100px);height:auto;margin-left:calc(max(100%,1100px) / -2)}
 
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:none}
 .hero h1{font-size:clamp(44px,min(6.6vw,11.5vh),112px);letter-spacing:-.035em;line-height:1.02;max-width:12em;margin:0 auto;}
@@ -106,7 +105,6 @@ button:focus:not(:focus-visible){outline:none}
 /* problem: pinned story */
 .prob{position:relative;z-index:1;isolation:isolate;margin:10px 10px 0;border-radius:var(--rad)}
 .prob .pin-in{padding-top:clamp(120px,14vh,170px)}
-.prob::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,#fff 0%,rgba(64,160,110,.1) 16%,rgba(242,138,91,.1) 50%,rgba(64,160,110,.07) 74%,#fff 100%)}
 .pin{height:280svh}
 .pin-in{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 var(--in);overflow:hidden}
 .prob h2,.prob .sub{text-align:center;position:relative;z-index:4}

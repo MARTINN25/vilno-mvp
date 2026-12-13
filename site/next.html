@@ -24,8 +24,8 @@ h2{font-size:clamp(42px,5.8vw,96px)}
 .nz::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(img/noise.png);opacity:.7;border-radius:inherit}
 
 /* logo */
-.lg{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(160deg,#2A7553,#17482F);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -8px rgba(14,38,27,.6)}
-.lg svg{width:64%;height:64%}
+.lg,span.lg{display:inline-grid!important;place-items:center;overflow:visible!important;width:38px;height:38px;border-radius:11px;background:radial-gradient(120% 90% at 50% 118%,#F2A27E 0%,rgba(242,162,126,0) 58%),linear-gradient(180deg,#25624A 0%,#3D7A5A 55%,#7E9A70 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 14px -8px rgba(14,38,27,.6)}
+.lg svg{display:block;width:62%;height:62%;margin:0}
 .logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:21px;letter-spacing:-.025em}
 
 /* buttons */
@@ -158,17 +158,26 @@ h2{font-size:clamp(42px,5.8vw,96px)}
 .seg i{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / var(--n));border-radius:10px;background:#fff;box-shadow:0 2px 10px rgba(19,32,26,.12);transform:translateX(calc(var(--k,0) * 100%));transition:transform 340ms var(--ease)}
 
 /* base: animated phone + feature list */
-.base{padding:var(--sec) var(--in);background:radial-gradient(55% 50% at 15% 20%,rgba(64,160,110,.18),rgba(64,160,110,0) 70%),radial-gradient(50% 50% at 88% 85%,rgba(242,138,91,.22),rgba(242,138,91,0) 70%),#fff}
+.base{min-height:calc(100svh - 20px);display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,7vh,90px) var(--in);background:radial-gradient(55% 50% at 15% 20%,rgba(64,160,110,.18),rgba(64,160,110,0) 70%),radial-gradient(50% 50% at 88% 85%,rgba(242,138,91,.22),rgba(242,138,91,0) 70%),#fff}
 .bg3{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(24px,4vw,70px);align-items:center;max-width:1200px;margin:0 auto}
-.bp{width:clamp(240px,22vw,320px)}
+.bp{width:min(clamp(240px,21vw,310px),calc((100svh - 330px) / 2.06))}
+.base .sh{margin-bottom:clamp(28px,4vh,50px)}
 .fcs{display:grid;gap:14px}
-.fc{position:relative;text-align:left;border:0;cursor:pointer;padding:22px 24px;border-radius:var(--r2);background:rgba(255,255,255,.55);box-shadow:0 0 0 1px var(--line);transition:background-color 300ms ease,box-shadow 300ms ease,transform 160ms var(--ease);overflow:hidden}
+.fc{position:relative;display:flex;align-items:flex-start;gap:18px;text-align:left;border:0;cursor:pointer;padding:22px 24px 22px 20px;border-radius:var(--r2);background:transparent;transition:background-color 300ms ease,box-shadow 300ms ease,transform 160ms var(--ease)}
 .fc:active{transform:scale(.98)}
-.fc b{display:block;font-size:clamp(20px,1.6vw,24px);font-weight:500;letter-spacing:-.025em}
-.fc span{display:block;font-size:15.5px;color:var(--mute);margin-top:6px;line-height:1.45}
-.fc .pg{position:absolute;left:24px;right:24px;bottom:0;height:3px;border-radius:3px;background:var(--o);transform-origin:left;transform:scaleX(0)}
-.fc.on{background:#fff;box-shadow:0 0 0 1px rgba(19,32,26,.06),0 30px 60px -36px rgba(19,32,26,.4)}
-.fc.on .pg{animation:pg 3200ms linear forwards}
+.fi{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--g);box-shadow:0 6px 16px -10px rgba(19,32,26,.4);transition:background-color 300ms ease,color 300ms ease}
+.fi>svg:first-child{width:22px;height:22px}
+.fi .rg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.fi .rg circle{fill:none;stroke:var(--o);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:142;stroke-dashoffset:142}
+.ft b{display:block;font-size:clamp(21px,1.7vw,26px);font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.ft>span{display:block;font-size:16px;color:var(--mute);margin-top:6px;line-height:1.45}
+.fc:not(.on) .ft{opacity:.55;transition:opacity 300ms ease}
+.fc.on{background:rgba(255,255,255,.75);box-shadow:0 30px 60px -40px rgba(19,32,26,.45)}
+.fc.on .fi{background:var(--g);color:#fff}
+.fc.on .rg circle{animation:ring 3200ms linear forwards}
+@keyframes ring{to{stroke-dashoffset:0}}
+.fc .pg{display:none}
+
 .fc:not(.on) b{opacity:.75}
 @keyframes pg{to{transform:scaleX(1)}}
 
@@ -210,23 +219,46 @@ h2{font-size:clamp(42px,5.8vw,96px)}
 .an div span{display:block;font-size:14px;color:#56615b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .an small{align-self:flex-start;font-size:12.5px;color:#89918d;white-space:nowrap}
 
-/* payment */
-.paysec{background:var(--deep);color:#fff;padding:var(--sec) var(--in)}
-.paysec::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(40% 50% at 50% 58%,rgba(64,160,110,.38),rgba(64,160,110,0) 70%),radial-gradient(35% 40% at 12% 100%,rgba(242,138,91,.2),rgba(242,138,91,0) 70%)}
-.paysec .sh h2 .ac{color:#FFC7A6}.paysec .sh p{color:rgba(255,255,255,.7)}
-.pstage{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(20px,4vw,70px);align-items:center;max-width:1180px;margin:0 auto}
-.pcol{display:grid;gap:14px}
-.pf{padding:24px 26px;border-radius:var(--r2);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.pf b{display:block;font-size:clamp(19px,1.5vw,22px);font-weight:500;letter-spacing:-.02em}
-.pf span{display:block;font-size:15.5px;color:rgba(255,255,255,.66);margin-top:6px;line-height:1.45}
-.pf em{font-style:normal;color:var(--sun);font-weight:600}
-.pcol:first-child .pf{text-align:right}
-.pph{width:clamp(250px,21vw,320px)}
-.pph .ph{filter:drop-shadow(0 50px 60px rgba(0,0,0,.5))}
-.pbn{position:absolute;left:3.5%;right:3.5%;top:6.4%;z-index:4}
-.pbn .bn{position:relative}
+/* payment: money flow */
+.paysec{background:var(--deep);color:#fff;min-height:calc(100svh - 20px);display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,8vh,100px) var(--in)}
+.paysec::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(45% 55% at 85% 20%,rgba(64,160,110,.32),rgba(64,160,110,0) 70%),radial-gradient(40% 50% at 10% 100%,rgba(242,138,91,.22),rgba(242,138,91,0) 70%)}
+.phead{text-align:center;max-width:1000px;margin:0 auto clamp(36px,6vh,64px)}
+.phead h2 .ac{color:#FFC7A6}.phead p{color:rgba(255,255,255,.72);font-size:clamp(18px,1.5vw,22px);margin-top:20px}
+.flow{display:grid;grid-template-columns:1fr minmax(60px,110px) 1fr minmax(60px,110px) 1fr;align-items:center;max-width:1240px;margin:0 auto;width:100%}
+.fnode{position:relative;height:clamp(270px,33vh,310px);border-radius:var(--r2);background:#fff;color:var(--ink);padding:22px;display:flex;flex-direction:column;gap:16px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);opacity:.72;transform:scale(.95);filter:saturate(.85);transition:opacity 500ms var(--ease),transform 600ms var(--ease),filter 500ms ease}
+.fnode.act{opacity:1;transform:none;filter:none}
+.fh{display:flex;align-items:center;gap:12px}
+.fh img,.fh .ni{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover}.fh .ni .lg{width:100%;height:100%;border-radius:12px}
+.fh b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em}.fh span{display:block;font-size:14px;color:var(--mute)}
+.fsum{font-size:clamp(36px,3.4vw,52px);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.ftm{display:flex;align-items:center;gap:12px;margin-top:auto;padding:12px;border-radius:16px;background:#FFF4E2}
+.ftm svg{flex:none;width:40px;height:40px;transform:rotate(-90deg)}.ftm circle{fill:none;stroke:#F6DDB2;stroke-width:4}.ftm .tr{stroke:#E39A2D;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:0}
+.n1.act .ftm .tr{animation:tmr 6s linear forwards}@keyframes tmr{to{stroke-dashoffset:60}}
+.ftm b{display:block;font-size:14.5px;font-weight:600}.ftm span{display:block;font-size:13px;color:#7a5a20}
+.fbtn{position:relative;margin-top:auto;height:48px;border-radius:999px;background:var(--o);color:#fff;font-weight:600;font-size:16px;display:grid;place-items:center;container-type:inline-size}
+.fbtn .tap{width:44px;height:44px;margin:-22px 0 0 -22px;left:50%;top:50%}
+.bcard{position:relative;flex:1;min-height:0;border-radius:16px;padding:14px 18px;color:#fff;background:radial-gradient(90% 120% at 100% 0%,rgba(242,162,126,.55),rgba(242,162,126,0) 55%),linear-gradient(135deg,#2A7553,#0E261B);display:flex;flex-direction:column;justify-content:flex-end;gap:2px;box-shadow:0 20px 40px -24px rgba(14,38,27,.8)}
+.bcard .chip{position:absolute;left:18px;top:16px;width:34px;height:26px;border-radius:7px;background:linear-gradient(135deg,#F4D9A8,#C9A465)}
+.bcard b{font-size:18px;font-weight:600;letter-spacing:.06em}.bcard>span{font-size:13px;opacity:.75}
+.plus{position:absolute;right:16px;top:14px;font-style:normal;font-weight:700;font-size:22px;letter-spacing:-.02em;color:#fff;opacity:0;transform:translateY(10px) scale(.9);transition:opacity 400ms var(--ease),transform 600ms var(--ease)}
+.n3.got .plus{opacity:1;transform:none}
+.ftoast{display:flex;align-items:center;gap:10px;margin-top:auto;padding:10px 12px;border-radius:16px;background:#EEF5F0;opacity:0;transform:translateY(12px);transition:opacity 500ms var(--ease) 250ms,transform 600ms var(--ease) 250ms}
+.n3.got .ftoast{opacity:1;transform:none}
+.ftoast .ni{flex:none;width:36px;height:36px}.ftoast .ni .lg{width:100%;height:100%;border-radius:10px}
+.ftoast b{display:block;font-size:14px;font-weight:600}.ftoast span{display:block;font-size:12.5px;color:var(--mute)}
+.fcap{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;font-size:16px;font-weight:500;color:rgba(255,255,255,.8)}
+.fcap em{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12);font-style:normal;font-size:14px;font-weight:600}
+.ftrk{position:relative;height:6px;margin-top:-40px;background:radial-gradient(circle,rgba(255,255,255,.28) 1.5px,transparent 2px) 0 50%/12px 6px repeat-x}
+.cw{position:absolute;inset:0;transform:translateX(0)}
+.coin{position:absolute;left:0;top:50%;transform:translate(-50%,-50%);padding:7px 12px;border-radius:999px;background:#FFC7A6;color:var(--deep);font-style:normal;font-weight:700;font-size:14px;white-space:nowrap;opacity:0;box-shadow:0 10px 24px -8px rgba(242,138,91,.8)}
+.ftrk.go .cw{animation:cw 1300ms var(--eio) forwards}.ftrk.go .coin{animation:cf 1300ms linear forwards}
+@keyframes cw{from{transform:translateX(0)}to{transform:translateX(100%)}}
+@keyframes cf{0%{opacity:0}15%,85%{opacity:1}100%{opacity:0}}
+.pfacts{list-style:none;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 34px;margin-top:clamp(30px,5vh,56px);font-size:17px;color:rgba(255,255,255,.75)}
+.pfacts li{display:flex;align-items:center;gap:10px}.pfacts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.pfacts em{font-style:normal;color:var(--sun);font-weight:600}
 
-/* faq *//* faq */
+/* faq *//* faq *//* faq */
 .faq{max-width:880px;margin:0 auto}
 .faq details{background:#F3F6F4;border-radius:var(--r2);margin-bottom:10px;padding:0 26px;transition:background-color 200ms ease}
 .faq details[open]{background:#EDF3EF}
@@ -281,7 +313,7 @@ h2{font-size:clamp(42px,5.8vw,96px)}
   .hbg img,.hbg video{animation:hz linear both;animation-timeline:scroll(root);animation-range:0 100vh}
   .hph .ph{animation:rise linear both;animation-timeline:scroll(root);animation-range:0 90vh}
   .dc>img{animation:par linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-  .card,.paysec{animation:secin linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+  .card,.paysec,.prob{animation:secin linear both,secout linear forwards;animation-timeline:view(),view();animation-range:entry 0% entry 80%,exit 0% exit 100%}
   .duo .dc>div{animation:none}
   .fin>.fab{animation:fabp linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
   .fst{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
@@ -295,7 +327,8 @@ h2{font-size:clamp(42px,5.8vw,96px)}
 @keyframes bpp{from{translate:0 40px}to{translate:0 -40px}}
 @keyframes par{from{transform:translateY(-3%)}to{transform:translateY(3%)}}
 @keyframes fabp{from{transform:scale(1.12) translateY(-2%)}to{transform:scale(1.02) translateY(2%)}}
-@keyframes secin{from{transform:translateY(70px) scale(.96);opacity:.5}to{transform:none;opacity:1}}
+@keyframes secin{from{translate:0 70px;opacity:.5}to{translate:0 0;opacity:1}}
+@keyframes secout{from{scale:1}to{scale:.94}}
 @keyframes up{from{transform:translateY(120px)}to{transform:none}}
 @keyframes wd{from{transform:translateY(35%);opacity:.2}to{transform:none;opacity:1}}
 
@@ -305,7 +338,9 @@ h2{font-size:clamp(42px,5.8vw,96px)}
  .hero{padding:100px 20px 0;min-height:max(640px,100svh)}
  .hph{width:56vw;margin-bottom:calc(56vw * -.7)}
  .apin{height:auto}.ain{position:relative;height:auto;grid-template-columns:1fr;padding:var(--sec) 20px}.afeed{height:auto;padding:22px 14px}.acnt{margin-top:26px}
- .pstage{grid-template-columns:1fr}.pph{order:-1;justify-self:center;width:62vw}.pcol:first-child .pf{text-align:left}
+ .flow{grid-template-columns:1fr;gap:0}.fnode{height:auto;min-height:230px}.ftrk{height:64px;width:6px;margin:0 auto;background:radial-gradient(circle,rgba(255,255,255,.28) 1.5px,transparent 2px) 50% 0/6px 12px repeat-y}
+ .cw{inset:0}.coin{top:0;left:50%}@keyframes cw{from{transform:translateY(0)}to{transform:translateY(100%)}}
+ .pfacts{flex-direction:column;align-items:flex-start}
  .seg button{padding:0 12px;font-size:14px}
  .hero h1{font-size:clamp(40px,11.4vw,56px)}
  .hero .lead{font-size:17px;margin-top:18px}
@@ -377,19 +412,31 @@ h2{font-size:clamp(42px,5.8vw,96px)}
 </div></div></section>
 
 <section class="card paysec" id="pay">
- <div class="sh"><h2 data-split>Гроші — <span class="ac">напряму вам</span></h2><p class="rv" style="--d:150ms">На картку чи рахунок ФОП. Вільно не тримає й не списує ваші кошти.</p></div>
- <div class="pstage">
-  <div class="pcol"><div class="pf rv"><b>Рахунок одним дотиком</b><span>Уся сума, половина чи при заїзді. Реквізити підставляються самі.</span></div>
-   <div class="pf rv" style="--d:120ms"><b>Таймер на оплату</b><span>Не оплатив за 2, 4, 12 годин чи добу — дати звільняються самі.</span></div></div>
-  <div class="pph" id="pph"><div class="ph "><div class="scr" style="left:6.155%;top:2.682%;width:87.865%;height:94.585%"><img class="sc on" data-k="pay" src="img/a-pay.webp" alt="Оплата: уся сума, половина чи при заїзді" width="683" height="1513" loading="lazy"><div class="sk" aria-hidden="true"><i style="height:3%;width:48%"></i><i style="height:11%"></i><i style="height:4%;width:62%"></i><i style="height:11%"></i><i style="height:11%"></i><i style="height:11%"></i><i style="height:7%;width:70%"></i></div><span class="tap" aria-hidden="true"></span></div><img class="fr" src="img/frame.webp" alt="" width="486" height="1000" loading="lazy"></div></div>
-  <div class="pcol"><div class="pf rv" style="--d:200ms"><b>«Я оплатив» — один дотик</b><span>Гість тисне кнопку, ви підтверджуєте. Бронь у календарі.</span></div>
-   <div class="pf rv" style="--d:320ms"><b>Оплата карткою без вас</b><span>monobank, LiqPay чи WayForPay — бронь підтверджується сама. <em>Скоро</em></span></div></div>
+ <div class="phead"><h2 data-split>Гроші — <span class="ac">напряму вам</span></h2><p class="rv" style="--d:150ms">На картку чи рахунок ФОП. Вільно не тримає й не списує ваші кошти.</p></div>
+ <div class="flow" id="flow">
+  <div class="fstep"><div class="fnode n1">
+    <div class="fh"><span class="ni"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span></span><div><b>Рахунок</b><span>«Біля озера» · 23–25 грудня</span></div></div>
+    <div class="fsum">5 600 ₴</div>
+    <div class="ftm"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="tr" cx="22" cy="22" r="19"/></svg><div><b>4 год на оплату</b><span>Не оплатить — дати звільняться самі</span></div></div>
+   </div><p class="fcap"><em>1</em>Рахунок за один дотик</p></div>
+  <div class="ftrk" id="t1"><span class="cw"><i class="coin">5 600 ₴</i></span></div>
+  <div class="fstep"><div class="fnode n2">
+    <div class="fh"><img src="img/av3.webp" alt="" width="160" height="160" loading="lazy"><div><b>Ірина Савчук</b><span>відкрила рахунок у Telegram</span></div></div>
+    <div class="fsum">5 600 ₴</div>
+    <div class="fbtn">Оплатити<span class="tap" aria-hidden="true"></span></div>
+   </div><p class="fcap"><em>2</em>Гість платить за посиланням</p></div>
+  <div class="ftrk" id="t2"><span class="cw"><i class="coin">5 600 ₴</i></span></div>
+  <div class="fstep"><div class="fnode n3">
+    <div class="bcard"><span class="chip"></span><b>•••• 1234</b><span>Ваша картка</span><em class="plus">+5 600 ₴</em></div>
+    <div class="ftoast"><span class="ni"><span class="lg"><svg aria-hidden="true" class="mk-s" viewBox="-0.5 -0.5 31 31" fill="none" aria-hidden="true"><path d="M12.2 2.2L17.8 7.8M17.8 2.2L12.2 7.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 12.2L7.8 17.8M7.8 12.2L2.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 12.2L17.8 17.8M17.8 12.2L12.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 12.2L27.8 17.8M27.8 12.2L22.2 17.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M2.2 22.2L7.8 27.8M7.8 22.2L2.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/><path d="M12.2 22.2L17.8 27.8M17.8 22.2L12.2 27.8" stroke="#FF8A7A" stroke-width="3.3" stroke-linecap="round"/><path d="M22.2 22.2L27.8 27.8M27.8 22.2L22.2 27.8" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/></svg></span></span><div><b>Оплачено · бронь підтверджено</b><span>23–25 грудня закрито в календарі</span></div></div>
+   </div><p class="fcap"><em>3</em>Гроші одразу у вас</p></div>
  </div>
+ <ul class="pfacts rv" style="--d:200ms"><li>Уся сума, половина чи при заїзді</li><li>Таймер 2, 4, 12 годин чи доба</li><li>Оплата карткою без вас — <em>скоро</em></li></ul>
 </section>
 
 <section class="card nz base" id="base">
  <div class="sh"><h2 data-split>Уся база в <span class="ac">одному</span> телефоні</h2><p class="rv" style="--d:150ms">Календар, записи, гроші й події. Торкніться, щоб подивитися кожен екран.</p></div>
- <div class="bg3"><div class="fcs"><button type="button" class="fc on" data-i="0"><b>Календар</b><span>Усі будиночки, чан і баня на одному екрані. Накладок немає.</span><i class="pg"></i></button><button type="button" class="fc" data-i="1"><b>Записи</b><span>Хто їде, хто відпочиває і хто ще не заплатив.</span><i class="pg"></i></button></div><div class="ph bp"><div class="scr" style="left:6.155%;top:2.682%;width:87.865%;height:94.585%"><img class="sc on" data-k="cal" src="img/scr-cal.webp" alt="Календар" width="683" height="1513" loading="lazy"><img class="sc" data-k="bookings" src="img/scr-bookings.webp" alt="Записи" width="683" height="1513" loading="lazy"><img class="sc" data-k="money" src="img/scr-money.webp" alt="Гроші" width="683" height="1513" loading="lazy"><img class="sc" data-k="news" src="img/scr-news.webp" alt="Події" width="683" height="1513" loading="lazy"><div class="sk" aria-hidden="true"><i style="height:3%;width:48%"></i><i style="height:11%"></i><i style="height:4%;width:62%"></i><i style="height:11%"></i><i style="height:11%"></i><i style="height:11%"></i><i style="height:7%;width:70%"></i></div><span class="tap" aria-hidden="true"></span></div><img class="fr" src="img/frame.webp" alt="" width="486" height="1000" loading="lazy"></div><div class="fcs"><button type="button" class="fc" data-i="2"><b>Гроші</b><span>Отримано, очікується, витрати й зайнятість за місяць.</span><i class="pg"></i></button><button type="button" class="fc" data-i="3"><b>Події</b><span>Нова заявка чи оплата — приймаєте одним дотиком.</span><i class="pg"></i></button></div></div>
+ <div class="bg3"><div class="fcs"><button type="button" class="fc on" data-i="0"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><svg class="rg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/></svg></span><span class="ft"><b>Календар</b><span>Усі будиночки, чан і баня на одному екрані. Накладок немає.</span></span></button><button type="button" class="fc" data-i="1"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="4"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg><svg class="rg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/></svg></span><span class="ft"><b>Записи</b><span>Хто їде, хто відпочиває і хто ще не заплатив.</span></span></button></div><div class="ph bp"><div class="scr" style="left:6.155%;top:2.682%;width:87.865%;height:94.585%"><img class="sc on" data-k="cal" src="img/scr-cal.webp" alt="Календар" width="683" height="1513" loading="lazy"><img class="sc" data-k="bookings" src="img/scr-bookings.webp" alt="Записи" width="683" height="1513" loading="lazy"><img class="sc" data-k="money" src="img/scr-money.webp" alt="Гроші" width="683" height="1513" loading="lazy"><img class="sc" data-k="news" src="img/scr-news.webp" alt="Події" width="683" height="1513" loading="lazy"><div class="sk" aria-hidden="true"><i style="height:3%;width:48%"></i><i style="height:11%"></i><i style="height:4%;width:62%"></i><i style="height:11%"></i><i style="height:11%"></i><i style="height:11%"></i><i style="height:7%;width:70%"></i></div><span class="tap" aria-hidden="true"></span></div><img class="fr" src="img/frame.webp" alt="" width="486" height="1000" loading="lazy"></div><div class="fcs"><button type="button" class="fc" data-i="2"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12.5" rx="4"/><circle cx="12" cy="12.25" r="2.6"/></svg><svg class="rg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/></svg></span><span class="ft"><b>Гроші</b><span>Отримано, очікується, витрати й зайнятість за місяць.</span></span></button><button type="button" class="fc" data-i="3"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><svg class="rg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/></svg></span><span class="ft"><b>Події</b><span>Нова заявка чи оплата — приймаєте одним дотиком.</span></span></button></div></div>
 </section>
 
 
@@ -434,7 +481,7 @@ function cycle(root,sel,ms,onStep){const it=[...root.querySelectorAll(sel)];if(i
 cycle(document.getElementById('bns'),'.bn',3000);
 /* base: phone screens synced with feature cards */
 const base=document.getElementById('base'),fcs=[...base.querySelectorAll('.fc')],bscr=base.querySelector('.bp .scr');
-const setF=k=>fcs.forEach((f,i)=>{f.classList.toggle('on',i===k);if(i===k){const p=f.querySelector('.pg');p.style.animation='none';void p.offsetWidth;p.style.animation=''}});
+const setF=k=>fcs.forEach((f,i)=>{f.classList.toggle('on',i===k);if(i===k){const p=f.querySelector('.rg circle');p.style.animation='none';void p.getBoundingClientRect();p.style.animation=''}});
 const bc=cycle(bscr,'.sc',3200,setF);fcs.forEach(f=>f.addEventListener('click',()=>{const i=+f.dataset.i;bc&&bc.go(i);setF(i)}));
 /* scroll stories */
 const pin=document.getElementById('ppin'),ms=[...document.querySelectorAll('#pst .mi')],cnt=document.getElementById('cnt'),stmt=document.getElementById('stmt');
@@ -453,12 +500,20 @@ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',(
 setInterval(()=>{if(touched||R||document.hidden)return;if(cur===1||cur===2){V=(V+1)%3;syncSeg()}else if(cur===3){P=(P+1)%2;syncSeg()}},3900);
 const apin=document.getElementById('apin'),ans=[...document.querySelectorAll('.an')],acnt=document.getElementById('acnt');
 const setFeed=n=>{ans.forEach((a,i)=>a.classList.toggle('on',i<n));acnt.textContent=n};
-/* pay phone loop */
-(()=>{const pp=document.getElementById('pph');if(!pp)return;const ph=pp.querySelector('.ph'),scr=ph.querySelector('.scr');
- const bn=document.createElement('div');bn.className='pbn';bn.innerHTML='<div class="bn"><span class="ni">'+document.querySelector('.lg').outerHTML+'</span><div><b>Оплачено · 5 600 ₴</b><span>Ірина Савчук · на вашу картку</span></div><small>зараз</small></div>';scr.appendChild(bn);
- let vis=false,tm=[];new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)loop();else{tm.forEach(clearTimeout);tm=[]}}).observe(pp);
- function loop(){if(!vis||R)return;const b=bn.firstChild;tm=[setTimeout(()=>tap(ph,null,22,34),400),setTimeout(()=>tap(ph,null,76,95.5),1700),setTimeout(()=>b.classList.add('on'),3000),setTimeout(()=>{b.classList.remove('on');b.classList.add('out')},6200),setTimeout(()=>{b.classList.remove('out');loop()},7000)]}
-})();
+/* money flow loop */
+(()=>{const fl=document.getElementById('flow');if(!fl)return;const n=[...fl.querySelectorAll('.fnode')],t1=document.getElementById('t1'),t2=document.getElementById('t2'),btn=fl.querySelector('.fbtn');
+ if(R){n.forEach(x=>x.classList.add('act'));n[2].classList.add('got');return}
+ let vis=false,tm=[];const at=(ms,f)=>tm.push(setTimeout(f,ms));
+ const reset=()=>{n.forEach(x=>x.classList.remove('act','got'));[t1,t2].forEach(x=>x.classList.remove('go'))};
+ function loop(){if(!vis)return;reset();
+  at(200,()=>n[0].classList.add('act'));
+  at(1500,()=>{t1.classList.add('go')});
+  at(2700,()=>{n[0].classList.remove('act');n[1].classList.add('act')});
+  at(3500,()=>{const t=btn.querySelector('.tap');t.classList.remove('go');void t.offsetWidth;t.classList.add('go')});
+  at(4200,()=>t2.classList.add('go'));
+  at(5400,()=>{n[1].classList.remove('act');n[2].classList.add('act','got')});
+  at(9000,loop)}
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;tm.forEach(clearTimeout);tm=[];if(vis)loop()},{threshold:.35}).observe(fl)})();
 let cur=-1,ticking=false;
 const prog=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
 const E='opacity 520ms cubic-bezier(.23,1,.32,1),transform 640ms cubic-bezier(.23,1,.32,1),filter 520ms cubic-bezier(.23,1,.32,1)';
